@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stackly - Blog</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-3d"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="loader-text">Stackly</p>
+  </div>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 17 L4 7 L12 14 L20 7 L20 17" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>Stackly</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="services.html">SERVICES</a></li>
+      <li><a href="doctors.html">DOCTORS</a></li>
+      <li><a href="blog.html" class="active">BLOG</a></li>
+      <li><a href="contact.html">CONTACT US</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="login.html" class="nav-btn"><span>GET APPOINMENT</span> &nbsp;&#8594;</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════
+       SECTION 1: HERO BANNER
+  ══════════════════════════════ -->
+  <section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1400&h=400&fit=crop" alt="Blog Hero" class="hero-bg-img"/>
+    <div class="page-hero-content">
+      <h1>OUR BLOG</h1>
+      <div class="breadcrumb">
+        <a href="index.html">STACKLY</a>
+        <span>/</span>
+        <span class="current">BLOG</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 2: BLOG LISTING
+  ══════════════════════════════ -->
+  <section class="blog-listing-section">
+    <div class="blog-listing-grid">
+
+      <div class="blog-post-card">
+        <div class="blog-post-img">
+          <img src="https://images.unsplash.com/photo-1579684453423-f84349ef60b0?w=500&q=70" alt="Ventilator"/>
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-meta">
+            <span class="meta-item"><span class="meta-dot"></span> April 10, 2024</span>
+            <span class="meta-item"><span class="meta-dot"></span> Admin</span>
+          </div>
+          <h4>The Most important Ventilator Equipment available</h4>
+          <a href="#" class="btn-read-more">Read More &nbsp;&#8599;</a>
+        </div>
+      </div>
+
+      <div class="blog-post-card">
+        <div class="blog-post-img">
+          <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=500&q=70" alt="Surgery"/>
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-meta">
+            <span class="meta-item"><span class="meta-dot"></span> April 10, 2024</span>
+            <span class="meta-item"><span class="meta-dot"></span> Author</span>
+          </div>
+          <h4>Best &amp; caring Orthopedic surgeons in hospital</h4>
+          <a href="#" class="btn-read-more">Read More &nbsp;&#8599;</a>
+        </div>
+      </div>
+
+      <div class="blog-post-card">
+        <div class="blog-post-img">
+          <img src="https://images.unsplash.com/photo-1666214280577-5c332a9c7c2f?w=500&q=70" alt="Consultation"/>
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-meta">
+            <span class="meta-item"><span class="meta-dot"></span> April 10, 2024</span>
+            <span class="meta-item"><span class="meta-dot"></span> Admin</span>
+          </div>
+          <h4>Top 10 Popular Equipments for Medical Industre</h4>
+          <a href="#" class="btn-read-more active">Read More &nbsp;&#8599;</a>
+        </div>
+      </div>
+
+      <div class="blog-post-card">
+        <div class="blog-post-img">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&q=70" alt="Swine Flu"/>
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-meta">
+            <span class="meta-item"><span class="meta-dot"></span> April 10, 2024</span>
+            <span class="meta-item"><span class="meta-dot"></span> Admin</span>
+          </div>
+          <h4>Must Read Safety Guide For Swine Flu Season</h4>
+          <a href="#" class="btn-read-more">Read More &nbsp;&#8599;</a>
+        </div>
+      </div>
+
+      <div class="blog-post-card">
+        <div class="blog-post-img">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&q=70" alt="Dental"/>
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-meta">
+            <span class="meta-item"><span class="meta-dot"></span> April 10, 2024</span>
+            <span class="meta-item"><span class="meta-dot"></span> Author</span>
+          </div>
+          <h4>Dental or Implant. What is the Best Option?</h4>
+          <a href="#" class="btn-read-more">Read More &nbsp;&#8599;</a>
+        </div>
+      </div>
+
+      <div class="blog-post-card">
+        <div class="blog-post-img">
+          <img src="https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=500&q=70" alt="Blood Cancer"/>
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-meta">
+            <span class="meta-item"><span class="meta-dot"></span> April 10, 2024</span>
+            <span class="meta-item"><span class="meta-dot"></span> Admin</span>
+          </div>
+          <h4>Blood Cancers: Early Signs, Symptoms, Institute</h4>
+          <a href="#" class="btn-read-more">Read More &nbsp;&#8599;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 3: CTA BANNER
+  ══════════════════════════════ -->
+  <section class="cta-banner">
+    <div class="cta-blob cta-blob-left"></div>
+    <div class="cta-blob cta-blob-right"></div>
+    <div class="cta-inner">
+      <div class="cta-icon-wrap">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="7" width="18" height="14" rx="2" stroke="#1976d2" stroke-width="2"/>
+          <path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="#1976d2" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 11v4M10 13h4" stroke="#1976d2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="cta-text">
+        <strong>Since 2007 We're working Medical group more than 1200+ Patient</strong>
+      </p>
+      <a href="services.html#appointment" class="cta-contact-btn">Contact Us &#8599;</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 4: FOOTER
+  ══════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 22 C4 22 8 10 14 14 C20 18 24 6 24 6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <span>Stackly</span>
+        </div>
+        <p class="footer-desc">Completely promote interdependent systems for Latest update news this Medical.</p>
+
+        <form class="footer-subscribe" id="subscribeForm" novalidate>
+          <input type="email" id="subscribeEmail" placeholder="Enter Your E-Mail" required/>
+          <button type="submit" class="subscribe-icon" aria-label="Subscribe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <p class="footer-msg" id="subscribeMsg"></p>
+
+        <label class="footer-terms">
+          <input type="checkbox"/> Agree Terms and Condition
+        </label>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Company</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Useful Links</h4>
+        <ul>
+          <li><a href="doctors.html">Partners</a></li>
+          <li><a href="about.html#testimonials">Testimonial</a></li>
+          <li><a href="services.html#appointment">Appoinment</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contacts</h4>
+        <p class="footer-contact-text">102/ B Street, New Elephant Road,<br/>Sandigo, USA</p>
+        <p class="footer-contact-label">Email&ndash;US</p>
+        <p class="footer-contact-text">example@gmail.com</p>
+        <p class="footer-contact-label">Call Now</p>
+        <p class="footer-contact-text">+123 (4567) &ndash; 890</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-socials">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+      <p class="footer-copy">This is a sample website &ndash; stackly &copy;2024 &ndash; All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>

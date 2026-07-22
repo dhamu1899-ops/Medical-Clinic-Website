@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stackly - Healthcare Doctors</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-3d"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="loader-text">Stackly</p>
+  </div>
+
+  <!-- ══════════════════════════════
+       SECTION 1: NAVBAR
+  ══════════════════════════════ -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 17 L4 7 L12 14 L20 7 L20 17" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>Stackly</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">HOME</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="services.html">SERVICES</a></li>
+      <li><a href="doctors.html">DOCTORS</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="contact.html">CONTACT US</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="login.html" class="nav-btn"><span>GET APPOINMENT</span> &nbsp;&#8594;</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════
+       SECTION 2: HERO
+  ══════════════════════════════ -->
+  <section class="hero" id="home">
+
+    <div class="phone-label">+980 123 (4567) 890</div>
+    <div class="divider-left"></div>
+
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-pinterest-p"></i></a>
+    </div>
+
+    <span class="plus plus-tl">+</span>
+    <span class="plus plus-br">+</span>
+    <div class="curve-accent"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">
+        HEALTH CARE <span class="bolt">&#9889;</span><br/>
+        DOCTORS
+      </h1>
+    </div>
+
+    <!-- Doctor image -->
+    <div class="doctor-wrap">
+      <div class="doctor-placeholder">
+        <i class="fas fa-user-nurse"></i>
+      </div>
+    </div>
+
+    <!-- Member badge -->
+    <div class="member-badge">
+      <div class="member-avatars">
+        <img src="https://i.pravatar.cc/30?img=5" alt="Member"/>
+        <img src="https://i.pravatar.cc/30?img=6" alt="Member"/>
+        <img src="https://i.pravatar.cc/30?img=7" alt="Member"/>
+      </div>
+      <span class="member-count">3k</span>
+      <span class="member-label">MEMBER</span>
+    </div>
+
+    <!-- Best Medical card -->
+    <div class="best-medical">
+      <div class="best-medical-title">
+        <div class="check-icon"><i class="fas fa-check"></i></div>
+        Best Medical
+      </div>
+      <p>Rapidiously reinvent long-term impact collaboration</p>
+    </div>
+
+    <!-- Free Consultation -->
+    <a href="#appointment" class="consult-btn">
+      Free Consultation <i class="fas fa-arrow-right"></i>
+    </a>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stats-left">
+        <img src="https://i.pravatar.cc/80?img=12" alt="Medical" class="stats-img"/>
+        <div class="stats-text">
+          <h3>Medical Achievement<br/>Health Protection</h3>
+        </div>
+      </div>
+      <div class="stats-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="12" data-suffix="+">0+</div>
+        <div class="stat-underline"></div>
+        <div class="stat-label">Satisfied Patients</div>
+      </div>
+      <div class="stats-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="100" data-suffix="%">0%</div>
+        <div class="stat-underline"></div>
+        <div class="stat-label">Satisfaction Rates</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 3: CARDS
+  ══════════════════════════════ -->
+  <div class="cards-section">
+
+    <!-- Card 1: Professionals -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Our Professionals</span>
+        <i class="fas fa-arrow-up card-arrow"></i>
+      </div>
+      <div class="card-divider"></div>
+      <div class="prof-images">
+        <div class="prof-img-wrap"><img src="https://i.pravatar.cc/80?img=11" alt="Doctor"/></div>
+        <div class="prof-img-wrap"><img src="https://i.pravatar.cc/80?img=12" alt="Doctor"/></div>
+        <div class="prof-img-wrap"><img src="https://i.pravatar.cc/80?img=13" alt="Doctor"/></div>
+      </div>
+      <div class="prof-count">180+ <span>Doctors</span></div>
+      <p class="card-desc">Rapidiously reinvent long-term impact collaboration</p>
+    </div>
+
+    <!-- Card 2: Appointments -->
+    <div class="card">
+      <div class="card-header-booking">
+        <span class="booking-tag">BOOKING</span>
+        <span class="card-title">Appoinments</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="phone-icon-wrap">
+        <i class="fab fa-whatsapp"></i>
+      </div>
+      <div class="phone-number">+123 (4567) 890</div>
+      <p class="card-desc">Call Us for Booking appoinments online 24 hrs available</p>
+    </div>
+
+    <!-- Card 3: Locations -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Locations</span>
+        <i class="fas fa-arrow-up card-arrow"></i>
+      </div>
+      <div class="card-divider"></div>
+      <div class="location-graphic">
+        <svg viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="15" r="9" stroke="#1976d2" stroke-width="2.5"/>
+          <circle cx="20" cy="15" r="3.5" fill="#1976d2"/>
+          <line x1="20" y1="24" x2="20" y2="30" stroke="#1976d2" stroke-width="2.5"/>
+          <path d="M20 30 Q50 10 80 45" stroke="#0d1b4b" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+          <circle cx="80" cy="55" r="9" stroke="#26c6da" stroke-width="2.5"/>
+          <circle cx="80" cy="55" r="3.5" fill="#26c6da"/>
+          <line x1="80" y1="44" x2="80" y2="38" stroke="#26c6da" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <p class="card-desc">Rapidiously reinvent long-term impact collaboration</p>
+      <button class="booking-btn">BOOKING</button>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════
+       SECTION 4: ABOUT
+  ══════════════════════════════ -->
+  <section class="about-section" id="about">
+
+    <div class="about-top">
+      <h2 class="about-heading">About Medical <span class="asterisk">&#10033;</span></h2>
+      <div class="about-years">
+        <span class="years-num">10+</span>
+        <span class="years-label">YEARS OF<br/>EXPERIENCE</span>
+      </div>
+    </div>
+    <div class="about-divider"></div>
+
+    <div class="about-grid">
+
+      <!-- Left: Images -->
+      <div class="about-img-wrap">
+        <div class="img-placeholder">
+          <i class="fas fa-user-md"></i>
+        </div>
+
+        <div class="about-badge">
+          <svg class="circular-text" viewBox="0 0 130 130">
+            <path id="circle-path" d="M65,65 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/>
+            <text>
+              <textPath href="#circle-path">
+                NEUROLOGIST &#10022; GYNOCOLOGIST &#10022; HEALTHCARE &#10022;
+              </textPath>
+            </text>
+          </svg>
+          <span class="badge-heart">&#10084;&#65039;</span>
+        </div>
+
+        <div class="teal-circle"></div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="about-content">
+        <p class="about-tag">ABOUT COMPANY</p>
+        <h3 class="about-title">
+          Since 2007 We're working Medical group of more than 1200+ Patients help from our medical
+        </h3>
+        <p class="comfort-label">We're Putting your Comfort List</p>
+
+        <div class="features-grid">
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Completely to syndicate</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> 24 Hrs Ambulance Service</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Medical Surgical Services</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> 100% Satisfaction Rate</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Instant Operations System</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Professional Doctors</div>
+        </div>
+
+        <button class="more-btn">More About &nbsp;&#8599;</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 5: TICKER
+  ══════════════════════════════ -->
+  <div class="ticker-section">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">NOCOLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">CARDIOLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">NUEROLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">GYNOCOLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">CARDIOLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">HEALTHCARE <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">NOCOLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">CARDIOLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">NUEROLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">GYNOCOLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">CARDIOLOGIST <span class="ticker-star">&#10033;</span></span>
+      <span class="ticker-item">HEALTHCARE <span class="ticker-star">&#10033;</span></span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SECTION 6: PROVIDES BEST SERVICE
+  ══════════════════════════════ -->
+  <section class="services-section" id="services">
+    <div class="services-header">
+      <div class="services-header-left">
+        <h2>PROVIDES<br/>BEST SERVICE</h2>
+      </div>
+      <div class="services-header-mid">
+        <p>Enthusiastically orchestrate competitive e-services whereas superior Conveniently disintermediate innovative solutions through impactfuls tailers without seamless markets network.</p>
+      </div>
+      <div class="services-header-right">
+        <a href="services.html" class="view-btn">View All Services &#8599;</a>
+      </div>
+    </div>
+
+    <div class="services-slider-wrap">
+      <button class="slide-arrow left-arrow" id="serviceLeftArrow" aria-label="Previous services">&#8249;</button>
+      <div class="services-slider-viewport">
+        <div class="services-grid" id="servicesGrid">
+          <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&h=320&fit=crop" alt="Service 1"/>
+          </div>
+          <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffedbed6d2b?w=400&h=320&fit=crop" alt="Service 2"/>
+          </div>
+          <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=320&fit=crop" alt="Service 3"/>
+          </div>
+          <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=320&fit=crop" alt="Service 4"/>
+          </div>
+        </div>
+      </div>
+      <button class="slide-arrow right-arrow" id="serviceRightArrow" aria-label="Next services">&#8250;</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 7: MAKE APPOINTMENT
+  ══════════════════════════════ -->
+  <section class="appoint-section" id="appointment">
+    <h2 class="appoint-main-title">MAKE APPOINMENT</h2>
+
+    <div class="appoint-wrap">
+      <!-- Left image -->
+      <div class="appoint-img-side">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=520&h=460&fit=crop" alt="Appointment"/>
+        <div class="heart-pulse">&#10084;&#65039;</div>
+      </div>
+
+      <!-- Right form -->
+      <div class="appoint-form-side">
+        <p class="form-tag">ONLINE APPOINMENT</p>
+        <h3 class="form-title">Make an Online Appoinemnt Booking For Treatment Patients</h3>
+
+        <form class="appoint-form" id="appointForm" novalidate>
+          <div class="form-row">
+            <div class="ap-field">
+              <input type="text" id="apName" placeholder="Your Name*" required/>
+              <span class="field-error" id="apNameError"></span>
+            </div>
+            <div class="ap-field">
+              <input type="email" id="apEmail" placeholder="Your E-Mail*" required/>
+              <span class="field-error" id="apEmailError"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="ap-field">
+              <input type="text" id="apSubject" placeholder="Subject*" required/>
+              <span class="field-error" id="apSubjectError"></span>
+            </div>
+            <div class="ap-field">
+              <input type="tel" id="apPhone" placeholder="Phone"/>
+            </div>
+          </div>
+          <textarea id="apMessage" placeholder="Type Your Message"></textarea>
+          <p class="form-msg" id="appointFormMsg"></p>
+          <button type="submit" class="send-btn">Send Now &#8599;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 8: MEET OUR DOCTORS
+  ══════════════════════════════ -->
+  <section class="doctors-section" id="doctors">
+    <div class="doctors-header">
+      <div>
+        <h2 class="doctors-title">MEET OUR BEST<br/>DOCTORS</h2>
+      </div>
+      <div class="doctors-count">
+        <span class="doc-num">38+</span>
+        <span class="doc-label">PROFESSIONAL<br/>DOCTORS</span>
+      </div>
+    </div>
+    <div class="doctors-divider"></div>
+
+    <div class="doctors-carousel" id="doctorsCarousel">
+      <div class="doc-card doc-card-side doc-left">
+        <div class="doc-img-wrap">
+          <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=280&h=320&fit=crop" alt="Dr. John"/>
+        </div>
+        <div class="doc-info">
+          <span class="doc-specialty">PSYCOLOGIST</span>
+          <h4>John D. Alexon</h4>
+        </div>
+      </div>
+
+      <div class="doc-card doc-card-center">
+        <div class="doc-img-wrap center-img">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&h=320&fit=crop" alt="Dr. Merina"/>
+          <div class="doc-social-overlay">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-behance"></i></a>
+          </div>
+        </div>
+        <div class="doc-info center-info">
+          <span class="doc-specialty">GYNOCOLOGIST</span>
+          <h4>Merina B. Banty</h4>
+        </div>
+      </div>
+
+      <div class="doc-card doc-card-side doc-right">
+        <div class="doc-img-wrap">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=280&h=320&fit=crop" alt="Dr. Mark"/>
+        </div>
+        <div class="doc-info">
+          <span class="doc-specialty">DENTIST</span>
+          <h4>Mark X. Philip</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="carousel-dots" id="carouselDots">
+      <button class="dot" data-index="0" aria-label="Doctor 1"></button>
+      <button class="dot" data-index="1" aria-label="Doctor 2"></button>
+      <button class="dot active" data-index="2" aria-label="Doctor 3"></button>
+      <button class="dot" data-index="3" aria-label="Doctor 4"></button>
+      <button class="dot" data-index="4" aria-label="Doctor 5"></button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 9: TESTIMONIAL
+  ══════════════════════════════ -->
+  <section class="testimonial-section" id="testimonials">
+    <h2 class="testimonial-title">TESTIMONIAL</h2>
+
+    <div class="testimonial-wrap">
+      <!-- Left: image with overlay card -->
+      <div class="testi-left">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&h=480&fit=crop" alt="Consultation"/>
+        <div class="consult-card">
+          <p>Get Free Consultation</p>
+          <a href="#appointment" class="appoint-link">Appoinment &#8599;</a>
+        </div>
+      </div>
+
+      <!-- Right: review card -->
+      <div class="testi-right">
+        <div class="review-card" id="reviewCard">
+          <div class="quote-icon">&#10077;&#10077;</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text" id="reviewText">
+            Quickly fashion backend strategic theme areas with virtual growth strategies.
+            Authoritatively formulate competitive experiences rather than granular manufactured
+            products granular intelle capital without equity invested
+          </p>
+          <div class="reviewer">
+            <img src="https://i.pravatar.cc/48?img=15" alt="reviewer" id="reviewerImg"/>
+            <div>
+              <strong id="reviewerName">John D. Alexon</strong>
+              <span id="reviewerRole">Psycologist</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-dot-wrap" id="testiDots">
+          <button class="testi-dot active" data-index="0" aria-label="Review 1"></button>
+          <button class="testi-dot" data-index="1" aria-label="Review 2"></button>
+          <button class="testi-dot" data-index="2" aria-label="Review 3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 10: LATEST BLOG
+  ══════════════════════════════ -->
+  <section class="blog-section" id="blog">
+    <div class="blog-header">
+      <h2 class="blog-title">READ OUR<br/>LATEST BLOG</h2>
+      <a href="blog.html" class="view-btn blue-btn">View All Blog &#8599;</a>
+    </div>
+    <div class="blog-divider"></div>
+
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=230&fit=crop" alt="Blog 1"/>
+        </div>
+        <div class="blog-meta">
+          <span class="blog-dot"></span> APRIL 10, 2024
+          <span class="blog-dot"></span> ADMIN
+        </div>
+        <h4 class="blog-post-title">Top 10 Popular Equipments for Medical Industre</h4>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=400&h=230&fit=crop" alt="Blog 2"/>
+        </div>
+        <div class="blog-meta">
+          <span class="blog-dot"></span> APRIL 10, 2024
+          <span class="blog-dot"></span> AUTHOR
+        </div>
+        <h4 class="blog-post-title">How to maintain Patient for Better Surgery</h4>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=230&fit=crop" alt="Blog 3"/>
+        </div>
+        <div class="blog-meta">
+          <span class="blog-dot"></span> APRIL 10, 2024
+          <span class="blog-dot"></span> ADMIN
+        </div>
+        <h4 class="blog-post-title">Most Popular Advises for Kids Happy & Smile Life</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 11: CTA BANNER
+  ══════════════════════════════ -->
+  <section class="cta-banner">
+    <div class="cta-blob cta-blob-left"></div>
+    <div class="cta-blob cta-blob-right"></div>
+
+    <div class="cta-inner">
+      <div class="cta-icon-wrap">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="7" width="18" height="14" rx="2" stroke="#1976d2" stroke-width="2"/>
+          <path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="#1976d2" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 11v4M10 13h4" stroke="#1976d2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="cta-text">
+        <strong>Since 2007 We're working Medical group more than 1200+ Patient</strong>
+      </p>
+
+      <a href="contact.html" class="cta-contact-btn">Contact Us &#8599;</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 12: FOOTER
+  ══════════════════════════════ -->
+  <footer class="footer" id="contact">
+    <div class="footer-top">
+
+      <!-- Col 1: Brand + Newsletter -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 22 C4 22 8 10 14 14 C20 18 24 6 24 6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <span>Stackly</span>
+        </div>
+
+        <p class="footer-desc">
+          Completely promote interdependent systems for Latest update news this Medical.
+        </p>
+
+        <form class="footer-subscribe" id="subscribeForm" novalidate>
+          <input type="email" id="subscribeEmail" placeholder="Enter Your E-Mail" required/>
+          <button type="submit" class="subscribe-icon" aria-label="Subscribe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <p class="footer-msg" id="subscribeMsg"></p>
+
+        <label class="footer-terms">
+          <input type="checkbox" id="footerTerms"/> Agree Terms and Condition
+        </label>
+      </div>
+
+      <!-- Col 2: Company -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Company</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Useful Links -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Useful Links</h4>
+        <ul>
+          <li><a href="doctors.html">Partners</a></li>
+          <li><a href="#testimonials">Testimonial</a></li>
+          <li><a href="#appointment">Appoinment</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contacts -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contacts</h4>
+        <p class="footer-contact-text">102/ B Street, New Elephant Road,<br/>Sandigo, USA</p>
+
+        <p class="footer-contact-label">Email&ndash;US</p>
+        <p class="footer-contact-text">example@gmail.com</p>
+
+        <p class="footer-contact-label">Call Now</p>
+        <p class="footer-contact-text">+123 (4567) &ndash; 890</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+      <p class="footer-copy">
+        This is a sample website &ndash; stackly &copy;2024 &ndash; All Rights Reserved
+      </p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>

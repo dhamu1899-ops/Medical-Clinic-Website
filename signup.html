@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stackly - Sign Up</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-3d"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="loader-text">Stackly</p>
+  </div>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 17 L4 7 L12 14 L20 7 L20 17" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>Stackly</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="services.html">SERVICES</a></li>
+      <li><a href="doctors.html">DOCTORS</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="contact.html">CONTACT US</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="login.html" class="nav-btn"><span>GET APPOINMENT</span> &nbsp;&#8594;</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════
+       SIGN UP — split card
+  ══════════════════════════════ -->
+  <section class="auth-section">
+    <div class="auth-split-wrap reveal">
+      <a href="index.html" class="auth-close-btn" aria-label="Close and return home"><i class="fas fa-xmark"></i></a>
+
+      <div class="auth-image-side">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=700&h=900&fit=crop" alt="Healthcare professional"/>
+        <div class="auth-image-overlay">
+          <div class="auth-image-logo">
+            <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M4 17 L4 7 L12 14 L20 7 L20 17" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span>Stackly</span>
+          </div>
+          <p class="auth-image-quote">"Join thousands of patients, doctors, and admins already managing care smarter with Stackly."</p>
+        </div>
+      </div>
+
+      <div class="auth-form-side">
+        <p class="section-tag">JOIN STACKLY</p>
+        <h2 class="auth-title">Create Your Account</h2>
+
+        <div class="role-tabs" id="signupRoleTabs" role="tablist" aria-label="Sign up as">
+          <button type="button" class="role-tab active" data-role="patient">
+            <i class="fas fa-user-injured"></i> <span>Patient</span>
+          </button>
+          <button type="button" class="role-tab" data-role="doctor">
+            <i class="fas fa-user-doctor"></i> <span>Doctor</span>
+          </button>
+          <button type="button" class="role-tab" data-role="admin">
+            <i class="fas fa-user-shield"></i> <span>Admin</span>
+          </button>
+        </div>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <input type="hidden" id="signupRole" value="patient"/>
+
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Your full name" required/>
+            <span class="field-error" id="signupNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required/>
+            <span class="field-error" id="signupEmailError"></span>
+          </div>
+
+          <!-- Role-specific fields (toggled by JS) -->
+          <div class="form-group role-field" data-role-field="patient">
+            <label for="signupDob">Date of Birth</label>
+            <input type="date" id="signupDob"/>
+          </div>
+
+          <div class="form-group role-field" data-role-field="doctor" hidden>
+            <label for="signupSpecialty">Specialty</label>
+            <input type="text" id="signupSpecialty" placeholder="e.g. Cardiologist"/>
+          </div>
+          <div class="form-group role-field" data-role-field="doctor" hidden>
+            <label for="signupLicense">Medical License Number</label>
+            <input type="text" id="signupLicense" placeholder="License / registration number"/>
+          </div>
+
+          <div class="form-group role-field" data-role-field="admin" hidden>
+            <label for="signupInviteCode">Admin Invite Code</label>
+            <input type="text" id="signupInviteCode" placeholder="Provided by your organization"/>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <div class="password-field">
+                <input type="password" id="signupPassword" placeholder="Create a password" required/>
+                <button type="button" class="password-toggle" data-target="signupPassword" aria-label="Show password">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <span class="field-error" id="signupPasswordError"></span>
+            </div>
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <div class="password-field">
+                <input type="password" id="signupConfirm" placeholder="Re-enter password" required/>
+                <button type="button" class="password-toggle" data-target="signupConfirm" aria-label="Show password">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <span class="field-error" id="signupConfirmError"></span>
+            </div>
+          </div>
+
+          <label class="auth-checkbox">
+            <input type="checkbox" id="signupTerms" required/> I agree to the Terms and Conditions
+          </label>
+          <span class="field-error" id="signupTermsError"></span>
+
+          <p class="form-msg" id="signupFormMsg"></p>
+
+          <button type="submit" class="auth-submit-btn">Sign Up as <span id="signupRoleLabel">Patient</span> &#8594;</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 22 C4 22 8 10 14 14 C20 18 24 6 24 6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <span>Stackly</span>
+        </div>
+        <p class="footer-desc">Completely promote interdependent systems for Latest update news this Medical.</p>
+
+        <form class="footer-subscribe" id="subscribeForm" novalidate>
+          <input type="email" id="subscribeEmail" placeholder="Enter Your E-Mail" required/>
+          <button type="submit" class="subscribe-icon" aria-label="Subscribe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <p class="footer-msg" id="subscribeMsg"></p>
+
+        <label class="footer-terms">
+          <input type="checkbox"/> Agree Terms and Condition
+        </label>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Company</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Useful Links</h4>
+        <ul>
+          <li><a href="doctors.html">Partners</a></li>
+          <li><a href="about.html#testimonials">Testimonial</a></li>
+          <li><a href="services.html#appointment">Appoinment</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contacts</h4>
+        <p class="footer-contact-text">102/ B Street, New Elephant Road,<br/>Sandigo, USA</p>
+        <p class="footer-contact-label">Email&ndash;US</p>
+        <p class="footer-contact-text">example@gmail.com</p>
+        <p class="footer-contact-label">Call Now</p>
+        <p class="footer-contact-text">+123 (4567) &ndash; 890</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-socials">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+      <p class="footer-copy">This is a sample website &ndash; stackly &copy;2024 &ndash; All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>

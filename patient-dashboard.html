@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stackly - Patient Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-3d"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="loader-text">Stackly</p>
+  </div>
+
+  <div class="dash-shell">
+
+    <!-- ══════════════════════════════
+         SIDEBAR
+    ══════════════════════════════ -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <a href="index.html" class="dash-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 17 L4 7 L12 14 L20 7 L20 17" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span>Stackly</span>
+      </a>
+
+      <span class="dash-role-badge"><i class="fas fa-user-injured"></i> Patient</span>
+
+      <ul class="dash-nav">
+        <li><a href="patient-dashboard.html" class="active"><i class="fas fa-grip"></i> Overview</a></li>
+        <li><a href="#appointments"><i class="fas fa-calendar-check"></i> My Appointments</a></li>
+        <li><a href="#prescriptions"><i class="fas fa-prescription-bottle-medical"></i> Prescriptions</a></li>
+        <li><a href="#records"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+        <li><a href="#billing"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+        <li><a href="#profile"><i class="fas fa-user"></i> Profile</a></li>
+      </ul>
+
+      <div class="dash-sidebar-bottom">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Website</a>
+        <a href="login.html" class="dash-logout"><i class="fas fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </aside>
+
+    <!-- ══════════════════════════════
+         MAIN
+    ══════════════════════════════ -->
+    <main class="dash-main">
+
+      <div class="dash-topbar reveal">
+        <button class="dash-mobile-toggle" id="dashMobileToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+        <div class="dash-welcome">
+          <h1>Welcome back, Sarah</h1>
+          <p>Here's what's happening with your health today.</p>
+        </div>
+        <div class="dash-user">
+          <img src="https://i.pravatar.cc/76?img=47" alt="Sarah"/>
+          <div>
+            <div class="dash-user-name">Sarah Connors</div>
+            <div class="dash-user-role">Patient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-stats-grid">
+        <div class="dash-stat-card reveal">
+          <div class="dash-stat-icon blue"><i class="fas fa-calendar-check"></i></div>
+          <div>
+            <div class="dash-stat-num">2</div>
+            <div class="dash-stat-label">Upcoming Appointments</div>
+          </div>
+        </div>
+        <div class="dash-stat-card reveal">
+          <div class="dash-stat-icon green"><i class="fas fa-prescription-bottle-medical"></i></div>
+          <div>
+            <div class="dash-stat-num">3</div>
+            <div class="dash-stat-label">Active Prescriptions</div>
+          </div>
+        </div>
+        <div class="dash-stat-card reveal">
+          <div class="dash-stat-icon orange"><i class="fas fa-file-medical"></i></div>
+          <div>
+            <div class="dash-stat-num">12</div>
+            <div class="dash-stat-label">Medical Records</div>
+          </div>
+        </div>
+        <div class="dash-stat-card reveal">
+          <div class="dash-stat-icon purple"><i class="fas fa-file-invoice-dollar"></i></div>
+          <div>
+            <div class="dash-stat-num">$0</div>
+            <div class="dash-stat-label">Outstanding Bills</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-panels">
+        <div class="dash-panel reveal" id="appointments">
+          <div class="dash-panel-header">
+            <h3>Upcoming Appointments</h3>
+            <a href="services.html#appointment" class="dash-panel-link">Book New &#8599;</a>
+          </div>
+          <div class="dash-list">
+            <div class="dash-list-item">
+              <img class="dash-list-avatar" src="https://i.pravatar.cc/48?img=32" alt="Dr. Merina Banty"/>
+              <div class="dash-list-info">
+                <div class="dash-list-title">Dr. Merina B. Banty &mdash; Gynocologist</div>
+                <div class="dash-list-sub">Wed, July 29 &middot; 10:30 AM</div>
+              </div>
+              <span class="dash-badge confirmed">Confirmed</span>
+            </div>
+            <div class="dash-list-item">
+              <img class="dash-list-avatar" src="https://i.pravatar.cc/48?img=15" alt="Dr. John Alexon"/>
+              <div class="dash-list-info">
+                <div class="dash-list-title">Dr. John D. Alexon &mdash; Psycologist</div>
+                <div class="dash-list-sub">Fri, Aug 1 &middot; 2:00 PM</div>
+              </div>
+              <span class="dash-badge pending">Pending</span>
+            </div>
+            <div class="dash-list-item">
+              <img class="dash-list-avatar" src="https://i.pravatar.cc/48?img=51" alt="Dr. Mark Philip"/>
+              <div class="dash-list-info">
+                <div class="dash-list-title">Dr. Mark X. Philip &mdash; Dentist</div>
+                <div class="dash-list-sub">June 12 &middot; Completed</div>
+              </div>
+              <span class="dash-badge cancelled">Cancelled</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Quick Actions</h3>
+          </div>
+          <div class="dash-quick-actions">
+            <a href="services.html#appointment" class="dash-quick-btn"><i class="fas fa-calendar-plus"></i> Book New Appointment</a>
+            <a href="#records" class="dash-quick-btn"><i class="fas fa-file-medical"></i> View Medical Records</a>
+            <a href="#prescriptions" class="dash-quick-btn"><i class="fas fa-prescription-bottle-medical"></i> Refill Prescription</a>
+            <a href="doctors.html" class="dash-quick-btn"><i class="fas fa-user-doctor"></i> Find a Doctor</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-panel reveal" id="prescriptions" style="margin-top:24px;">
+        <div class="dash-panel-header">
+          <h3>Active Prescriptions</h3>
+        </div>
+        <table class="dash-table">
+          <thead>
+            <tr><th>Medication</th><th>Dosage</th><th>Prescribed By</th><th>Refills Left</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Amoxicillin</td><td>500mg, 3x daily</td><td>Dr. Merina Banty</td><td>2</td></tr>
+            <tr><td>Loratadine</td><td>10mg, once daily</td><td>Dr. John Alexon</td><td>5</td></tr>
+            <tr><td>Ibuprofen</td><td>200mg, as needed</td><td>Dr. Mark Philip</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
