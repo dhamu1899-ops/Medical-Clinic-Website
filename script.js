@@ -36,16 +36,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var selector = [
       'section', '.card', '.doctor-card', '.service-detail-card',
       '.blog-post-card', '.contact-info-card', '.mpv-card', '.testi-card',
-      '.doc-card', '.auth-split-wrap'
+      '.doc-card', '.auth-split-wrap', '.dash-topbar', '.dash-stat-card', '.dash-panel'
     ].join(', ');
 
-    var targets = document.querySelectorAll(selector);
-    if (!targets.length) return;
-
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach(function (el) { el.classList.add('reveal', 'revealed'); });
-      return;
-    }
+    var targets = Array.prototype.slice.call(document.querySelectorAll(selector));
+    var directional = Array.prototype.slice.call(
+      document.querySelectorAll('.reveal-left, .reveal-right, .reveal-scale')
+    );
 
     targets.forEach(function (el) {
       el.classList.add('reveal');
@@ -54,6 +51,14 @@ document.addEventListener('DOMContentLoaded', function () {
       );
       el.style.transitionDelay = (Math.min(Math.max(siblingIndex, 0), 5) * 0.07) + 's';
     });
+
+    var allTargets = targets.concat(directional);
+    if (!allTargets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      allTargets.forEach(function (el) { el.classList.add('revealed'); });
+      return;
+    }
 
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -64,7 +69,57 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    targets.forEach(function (el) { observer.observe(el); });
+    allTargets.forEach(function (el) { observer.observe(el); });
+  })();
+
+  /* ---------- Navbar: condense + gain depth on scroll ---------- */
+  (function () {
+    var navbar = document.querySelector('.navbar');
+    if (!navbar) return;
+    function onScroll() {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  /* ---------- Buttons: cursor-following spotlight ---------- */
+  (function () {
+    var spotlightSelector = [
+      '.nav-btn', '.consult-btn', '.booking-btn', '.send-btn', '.view-btn',
+      '.blue-btn', '.more-about-btn', '.auth-submit-btn', '.cta-contact-btn',
+      '.error-btn-solid', '.more-btn'
+    ].join(', ');
+    document.querySelectorAll(spotlightSelector).forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var rect = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        btn.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+  })();
+
+  /* ---------- Card tilt (pointer devices only) ---------- */
+  (function () {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var tiltSelector = [
+      '.card', '.doctor-card', '.service-detail-card',
+      '.mpv-card', '.contact-info-card', '.blog-post-card', '.testi-card'
+    ].join(', ');
+
+    document.querySelectorAll(tiltSelector).forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var rect = el.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width - 0.5;
+        var py = (e.clientY - rect.top) / rect.height - 0.5;
+        var rx = (py * -6).toFixed(2);
+        var ry = (px * 6).toFixed(2);
+        el.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-8px)';
+      });
+      el.addEventListener('mouseleave', function () {
+        el.style.transform = '';
+      });
+    });
   })();
 
   /* ---------- Password show/hide toggle ---------- */
@@ -287,19 +342,19 @@ document.addEventListener('DOMContentLoaded', function () {
       text: "Quickly fashion backend strategic theme areas with virtual growth strategies. Authoritatively formulate competitive experiences rather than granular manufactured products granular intelle capital without equity invested",
       name: "John D. Alexon",
       role: "Psycologist",
-      img: "https://i.pravatar.cc/48?img=15"
+      img: "assets/images/avatar-15-48.webp"
     },
     {
       text: "Dramatically engage top-line web services vis-a-vis cutting-edge deliverables. Proactively envisioned multimedia based expertise and cross-media growth strategies for our patients every single day.",
       name: "Merina B. Banty",
       role: "Gynocologist",
-      img: "https://i.pravatar.cc/48?img=32"
+      img: "assets/images/avatar-32-48.webp"
     },
     {
       text: "Completely synergize resource taxing relationships via premier niche markets. Professionally cultivate one-to-one customer service with robust ideas while patient satisfaction stays our top priority.",
       name: "Mark X. Philip",
       role: "Dentist",
-      img: "https://i.pravatar.cc/48?img=51"
+      img: "assets/images/avatar-51-48.webp"
     }
   ];
 
@@ -320,19 +375,19 @@ document.addEventListener('DOMContentLoaded', function () {
       text: "Commerce end interfaces with collaborative growth strategies wireless recapitualize one-to-one potentialities through client-focused stackly of web-readiness. Appropriately enhance seamless alignments after team solutions forward growth for corporate web-readiness.",
       name: "Mededi Hassan MH",
       role: "Satisfi Edclient",
-      img: "https://i.pravatar.cc/48?img=15"
+      img: "assets/images/avatar-15-48.webp"
     },
     {
       text: "Proactively pursue premium infrastructures through cross-platform architectures. The staff took the time to explain every step of my treatment and I always felt cared for during every visit.",
       name: "Carla J. Ibsen",
       role: "Recovered Patient",
-      img: "https://i.pravatar.cc/48?img=25"
+      img: "assets/images/avatar-25-48.webp"
     },
     {
       text: "Assertively disseminate cross functional users after cross-media leadership. From booking to follow-up, the whole experience felt personal, prompt, and genuinely reassuring.",
       name: "Tomas R. Whitfield",
       role: "Long-term Patient",
-      img: "https://i.pravatar.cc/48?img=33"
+      img: "assets/images/avatar-33-48.webp"
     }
   ];
 

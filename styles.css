@@ -228,7 +228,7 @@ a { cursor: pointer; }
 
 .member-badge {
   position: absolute;
-  top: 160px;
+  top: 265px;
   left: 50%;
   transform: translateX(-185px);
   background: rgba(255,255,255,0.13);
@@ -1295,11 +1295,19 @@ a { cursor: pointer; }
     padding-right: 20px;
   }
   .cards-section, .blog-grid { grid-template-columns: 1fr; }
-  .services-grid { grid-auto-columns: calc(50% - 8px); }
+  .services-grid { grid-auto-columns: calc(85% - 8px); }
+  .services-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .services-header-mid { max-width: 100%; }
+  .services-header-right { align-self: flex-start; }
   .stats-bar { flex-wrap: wrap; padding: 20px; }
   .doc-card-side { display: none; }
   .best-medical { display: none; }
   .member-badge { display: none; }
+  .hero .consult-btn {
+    position: static;
+    align-self: center;
+    margin: 18px 0 26px;
+  }
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -2122,8 +2130,10 @@ body.is-loading { overflow: hidden; }
    ════════════════════════════════════════════════════════════ */
 .auth-section {
   background: #dce9f8;
-  padding: 60px 20px 80px;
+  padding: 40px 20px;
+  min-height: 100vh;
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 
@@ -2449,4 +2459,216 @@ body.is-loading { overflow: hidden; }
   .card, .doc-card, .doctor-card, .service-detail-card, .blog-post-card, .contact-info-card, .testi-card, .mpv-card {
     min-height: 0;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PREMIUM POLISH — easing, navbar depth, magnetic buttons,
+   shine-sweep cards, directional reveals, smoother mobile menu
+══════════════════════════════════════════════════════════════ */
+:root {
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+section[id], .footer[id] { scroll-margin-top: 90px; }
+
+/* Navbar — condenses and gains depth once the page scrolls */
+.navbar {
+  transition: padding 0.35s var(--ease-premium), box-shadow 0.35s var(--ease-premium), background 0.35s var(--ease-premium);
+}
+.navbar.scrolled {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: rgba(220, 233, 248, 0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 34px rgba(13, 27, 75, 0.1);
+}
+
+/* Logo mark micro-interaction */
+.nav-logo .logo-icon, .dash-logo .logo-icon {
+  transition: transform 0.5s var(--ease-premium), box-shadow 0.5s var(--ease-premium);
+}
+.nav-logo:hover .logo-icon, .dash-logo:hover .logo-icon {
+  transform: rotate(-10deg) scale(1.1);
+  box-shadow: 0 8px 20px rgba(25, 118, 210, 0.45);
+}
+.footer-logo-icon { transition: transform 0.5s var(--ease-premium); }
+.footer-logo:hover .footer-logo-icon { transform: rotate(-10deg) scale(1.1); }
+
+/* Nav link underline sweep */
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: -4px;
+  height: 2px;
+  background: #1565c0;
+  border-radius: 2px;
+  transition: left 0.3s var(--ease-premium), right 0.3s var(--ease-premium);
+}
+.nav-links a:hover::after, .nav-links a.active::after { left: 0; right: 0; }
+
+/* Buttons — lift, glow shadow, cursor-following spotlight */
+.nav-btn, .consult-btn, .booking-btn, .more-btn, .send-btn, .view-btn,
+.blue-btn, .more-about-btn, .auth-submit-btn, .cta-contact-btn,
+.error-btn-solid, .error-btn-outline, .appoint-link, .dash-quick-btn,
+.subscribe-icon, .password-toggle, .back-to-top {
+  transition: background 0.25s var(--ease-premium), color 0.25s var(--ease-premium),
+              transform 0.35s var(--ease-premium), box-shadow 0.35s var(--ease-premium),
+              border-color 0.25s var(--ease-premium);
+}
+.nav-btn:hover, .consult-btn:hover, .booking-btn:hover, .more-btn:hover,
+.send-btn:hover, .view-btn:hover, .blue-btn:hover, .more-about-btn:hover,
+.auth-submit-btn:hover, .cta-contact-btn:hover, .error-btn-solid:hover,
+.appoint-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(25, 118, 210, 0.35);
+}
+.nav-btn:active, .consult-btn:active, .send-btn:active, .auth-submit-btn:active,
+.booking-btn:active { transform: translateY(-1px) scale(0.97); }
+
+.back-to-top:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
+
+/* Cursor-following spotlight sheen for pill buttons */
+.nav-btn, .consult-btn, .booking-btn, .send-btn, .view-btn, .blue-btn,
+.more-about-btn, .auth-submit-btn, .cta-contact-btn, .error-btn-solid, .more-btn {
+  position: relative;
+  overflow: hidden;
+}
+.nav-btn::after, .consult-btn::after, .booking-btn::after, .send-btn::after,
+.view-btn::after, .blue-btn::after, .more-about-btn::after, .auth-submit-btn::after,
+.cta-contact-btn::after, .error-btn-solid::after, .more-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.35), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.nav-btn:hover::after, .consult-btn:hover::after, .booking-btn:hover::after,
+.send-btn:hover::after, .view-btn:hover::after, .blue-btn:hover::after,
+.more-about-btn:hover::after, .auth-submit-btn:hover::after, .cta-contact-btn:hover::after,
+.error-btn-solid:hover::after, .more-btn:hover::after { opacity: 1; }
+
+/* Card system — unified lift + shine sweep */
+.card, .doctor-card, .service-detail-card, .blog-post-card,
+.contact-info-card, .mpv-card, .testi-card, .dash-stat-card, .dash-panel {
+  transition: transform 0.45s var(--ease-premium), box-shadow 0.45s var(--ease-premium);
+}
+.card, .doctor-card, .service-detail-card, .contact-info-card, .mpv-card {
+  position: relative;
+  overflow: hidden;
+}
+.card::before, .doctor-card::before, .service-detail-card::before,
+.contact-info-card::before, .mpv-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 45%; height: 100%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.85s var(--ease-soft);
+  pointer-events: none;
+  z-index: 1;
+}
+.card:hover::before, .doctor-card:hover::before, .service-detail-card:hover::before,
+.contact-info-card:hover::before, .mpv-card:hover::before { left: 130%; }
+
+.card:hover, .doctor-card:hover, .service-detail-card:hover, .blog-post-card:hover,
+.contact-info-card:hover, .mpv-card:hover, .testi-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 50px rgba(25, 118, 210, 0.18);
+}
+
+/* Image zoom refinement */
+.service-card img, .blog-img img, .blog-post-img img, .doctor-img-wrap img,
+.testi-left img {
+  transition: transform 0.7s var(--ease-soft), filter 0.7s var(--ease-soft);
+}
+.service-card:hover img { transform: scale(1.08); filter: brightness(1.04); }
+.blog-card:hover .blog-img img, .blog-post-card:hover .blog-post-img img { transform: scale(1.08); }
+.doctor-img-wrap:hover img { transform: scale(1.06); }
+.testi-left:hover img { transform: scale(1.05); }
+
+/* Doctor / carousel card depth on hover */
+.doc-card-side, .doc-card-center {
+  transition: transform 0.5s var(--ease-premium), box-shadow 0.5s var(--ease-premium), opacity 0.3s;
+}
+.doc-card-center:hover { transform: scale(1.07); box-shadow: 0 18px 60px rgba(25,118,210,0.3); }
+
+/* Smoother mobile nav menu */
+@media (max-width: 860px) {
+  .nav-links {
+    display: flex;
+    position: absolute;
+    top: 68px;
+    left: 20px;
+    right: 20px;
+    flex-direction: column;
+    gap: 6px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-14px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-premium), transform 0.3s var(--ease-premium), visibility 0.3s;
+  }
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .nav-links a { padding: 8px 0; display: block; }
+}
+
+.nav-toggle span { transition: transform 0.3s var(--ease-premium), opacity 0.2s; }
+
+/* Directional reveal variants for two-column narrative sections */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-46px);
+  transition: opacity 0.85s var(--ease-soft), transform 0.85s var(--ease-soft);
+  will-change: opacity, transform;
+}
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(46px);
+  transition: opacity 0.85s var(--ease-soft), transform 0.85s var(--ease-soft);
+  will-change: opacity, transform;
+}
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft);
+  will-change: opacity, transform;
+}
+.reveal-scale.revealed { opacity: 1; transform: scale(1); }
+
+/* Stat cards / dash cards / mpv icon pop */
+.mpv-icon, .service-icon, .contact-card-icon, .dash-stat-icon {
+  transition: transform 0.4s var(--ease-premium);
+}
+.mpv-card:hover .mpv-icon, .service-detail-card:hover .service-icon,
+.contact-info-card:hover .contact-card-icon, .dash-stat-card:hover .dash-stat-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-left, .reveal-right, .reveal-scale { opacity: 1; transform: none; transition: none; }
+  .card::before, .doctor-card::before, .service-detail-card::before,
+  .contact-info-card::before, .mpv-card::before { display: none; }
 }
