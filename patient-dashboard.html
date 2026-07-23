@@ -30,18 +30,18 @@
 
       <span class="dash-role-badge"><i class="fas fa-user-injured"></i> Patient</span>
 
-      <ul class="dash-nav">
-        <li><a href="patient-dashboard.html" class="active"><i class="fas fa-grip"></i> Overview</a></li>
-        <li><a href="#appointments"><i class="fas fa-calendar-check"></i> My Appointments</a></li>
-        <li><a href="#prescriptions"><i class="fas fa-prescription-bottle-medical"></i> Prescriptions</a></li>
-        <li><a href="#records"><i class="fas fa-file-medical"></i> Medical Records</a></li>
-        <li><a href="#billing"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
-        <li><a href="#profile"><i class="fas fa-user"></i> Profile</a></li>
+      <ul class="dash-nav" id="dashNav">
+        <li><a href="#overview" class="active" data-view="overview"><i class="fas fa-grip"></i> Overview</a></li>
+        <li><a href="#appointments" data-view="appointments"><i class="fas fa-calendar-check"></i> My Appointments</a></li>
+        <li><a href="#prescriptions" data-view="prescriptions"><i class="fas fa-prescription-bottle-medical"></i> Prescriptions</a></li>
+        <li><a href="#records" data-view="records"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+        <li><a href="#billing" data-view="billing"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+        <li><a href="#profile" data-view="profile"><i class="fas fa-user"></i> Profile</a></li>
       </ul>
 
       <div class="dash-sidebar-bottom">
         <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Website</a>
-        <a href="login.html" class="dash-logout"><i class="fas fa-right-from-bracket"></i> Logout</a>
+        <a href="index.html" class="dash-logout" id="dashLogoutBtn"><i class="fas fa-right-from-bracket"></i> Logout</a>
       </div>
     </aside>
 
@@ -53,110 +53,209 @@
       <div class="dash-topbar reveal">
         <button class="dash-mobile-toggle" id="dashMobileToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
         <div class="dash-welcome">
-          <h1>Welcome back, Sarah</h1>
+          <h1>Welcome back, <span id="dashWelcomeName">Sarah</span></h1>
           <p>Here's what's happening with your health today.</p>
         </div>
         <div class="dash-user">
-          <img src="assets/images/avatar-47-76.webp" alt="Sarah"/>
+          <img src="assets/images/avatar-47-76.webp" alt="Profile"/>
           <div>
-            <div class="dash-user-name">Sarah Connors</div>
+            <div class="dash-user-name" id="dashUserName">Sarah Connors</div>
             <div class="dash-user-role">Patient</div>
           </div>
         </div>
       </div>
 
-      <div class="dash-stats-grid">
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon blue"><i class="fas fa-calendar-check"></i></div>
-          <div>
-            <div class="dash-stat-num">2</div>
-            <div class="dash-stat-label">Upcoming Appointments</div>
+      <!-- ═══ VIEW: OVERVIEW ═══ -->
+      <div class="dash-view active" data-view-panel="overview">
+
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon blue"><i class="fas fa-calendar-check"></i></div>
+            <div>
+              <div class="dash-stat-num">2</div>
+              <div class="dash-stat-label">Upcoming Appointments</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon green"><i class="fas fa-prescription-bottle-medical"></i></div>
+            <div>
+              <div class="dash-stat-num">3</div>
+              <div class="dash-stat-label">Active Prescriptions</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon orange"><i class="fas fa-file-medical"></i></div>
+            <div>
+              <div class="dash-stat-num">12</div>
+              <div class="dash-stat-label">Medical Records</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon purple"><i class="fas fa-file-invoice-dollar"></i></div>
+            <div>
+              <div class="dash-stat-num">$0</div>
+              <div class="dash-stat-label">Outstanding Bills</div>
+            </div>
           </div>
         </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon green"><i class="fas fa-prescription-bottle-medical"></i></div>
-          <div>
-            <div class="dash-stat-num">3</div>
-            <div class="dash-stat-label">Active Prescriptions</div>
+
+        <div class="dash-panels">
+          <div class="dash-panel reveal">
+            <div class="dash-panel-header">
+              <h3>Upcoming Appointments</h3>
+              <a href="#appointments" class="dash-panel-link" data-view="appointments">View All &#8599;</a>
+            </div>
+            <div class="dash-list">
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-32-48.webp" alt="Dr. Merina Banty"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Dr. Merina B. Banty &mdash; Gynocologist</div>
+                  <div class="dash-list-sub">Wed, July 29 &middot; 10:30 AM</div>
+                </div>
+                <span class="dash-badge confirmed">Confirmed</span>
+              </div>
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-15-48.webp" alt="Dr. John Alexon"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Dr. John D. Alexon &mdash; Psycologist</div>
+                  <div class="dash-list-sub">Fri, Aug 1 &middot; 2:00 PM</div>
+                </div>
+                <span class="dash-badge pending">Pending</span>
+              </div>
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-51-48.webp" alt="Dr. Mark Philip"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Dr. Mark X. Philip &mdash; Dentist</div>
+                  <div class="dash-list-sub">June 12 &middot; Completed</div>
+                </div>
+                <span class="dash-badge cancelled">Cancelled</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon orange"><i class="fas fa-file-medical"></i></div>
-          <div>
-            <div class="dash-stat-num">12</div>
-            <div class="dash-stat-label">Medical Records</div>
-          </div>
-        </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon purple"><i class="fas fa-file-invoice-dollar"></i></div>
-          <div>
-            <div class="dash-stat-num">$0</div>
-            <div class="dash-stat-label">Outstanding Bills</div>
+
+          <div class="dash-panel reveal">
+            <div class="dash-panel-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="dash-quick-actions">
+              <a href="services.html#appointment" class="dash-quick-btn"><i class="fas fa-calendar-plus"></i> Book New Appointment</a>
+              <a href="#records" class="dash-quick-btn" data-view="records"><i class="fas fa-file-medical"></i> View Medical Records</a>
+              <a href="#prescriptions" class="dash-quick-btn" data-view="prescriptions"><i class="fas fa-prescription-bottle-medical"></i> Refill Prescription</a>
+              <a href="doctors.html" class="dash-quick-btn"><i class="fas fa-user-doctor"></i> Find a Doctor</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="dash-panels">
-        <div class="dash-panel reveal" id="appointments">
-          <div class="dash-panel-header">
-            <h3>Upcoming Appointments</h3>
-            <a href="services.html#appointment" class="dash-panel-link">Book New &#8599;</a>
-          </div>
-          <div class="dash-list">
-            <div class="dash-list-item">
-              <img class="dash-list-avatar" src="assets/images/avatar-32-48.webp" alt="Dr. Merina Banty"/>
-              <div class="dash-list-info">
-                <div class="dash-list-title">Dr. Merina B. Banty &mdash; Gynocologist</div>
-                <div class="dash-list-sub">Wed, July 29 &middot; 10:30 AM</div>
-              </div>
-              <span class="dash-badge confirmed">Confirmed</span>
-            </div>
-            <div class="dash-list-item">
-              <img class="dash-list-avatar" src="assets/images/avatar-15-48.webp" alt="Dr. John Alexon"/>
-              <div class="dash-list-info">
-                <div class="dash-list-title">Dr. John D. Alexon &mdash; Psycologist</div>
-                <div class="dash-list-sub">Fri, Aug 1 &middot; 2:00 PM</div>
-              </div>
-              <span class="dash-badge pending">Pending</span>
-            </div>
-            <div class="dash-list-item">
-              <img class="dash-list-avatar" src="assets/images/avatar-51-48.webp" alt="Dr. Mark Philip"/>
-              <div class="dash-list-info">
-                <div class="dash-list-title">Dr. Mark X. Philip &mdash; Dentist</div>
-                <div class="dash-list-sub">June 12 &middot; Completed</div>
-              </div>
-              <span class="dash-badge cancelled">Cancelled</span>
-            </div>
-          </div>
-        </div>
-
+      <!-- ═══ VIEW: APPOINTMENTS ═══ -->
+      <div class="dash-view" data-view-panel="appointments">
         <div class="dash-panel reveal">
           <div class="dash-panel-header">
-            <h3>Quick Actions</h3>
+            <h3>My Appointments</h3>
+            <a href="services.html#appointment" class="dash-panel-link">Book New &#8599;</a>
           </div>
-          <div class="dash-quick-actions">
-            <a href="services.html#appointment" class="dash-quick-btn"><i class="fas fa-calendar-plus"></i> Book New Appointment</a>
-            <a href="#records" class="dash-quick-btn"><i class="fas fa-file-medical"></i> View Medical Records</a>
-            <a href="#prescriptions" class="dash-quick-btn"><i class="fas fa-prescription-bottle-medical"></i> Refill Prescription</a>
-            <a href="doctors.html" class="dash-quick-btn"><i class="fas fa-user-doctor"></i> Find a Doctor</a>
-          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dr. Merina B. Banty</td><td>Wed, July 29, 2026</td><td>10:30 AM</td><td><span class="dash-badge confirmed">Confirmed</span></td></tr>
+              <tr><td>Dr. John D. Alexon</td><td>Fri, Aug 1, 2026</td><td>2:00 PM</td><td><span class="dash-badge pending">Pending</span></td></tr>
+              <tr><td>Dr. Mark X. Philip</td><td>June 12, 2026</td><td>4:15 PM</td><td><span class="dash-badge cancelled">Cancelled</span></td></tr>
+              <tr><td>Dr. Merina B. Banty</td><td>May 3, 2026</td><td>11:00 AM</td><td><span class="dash-badge confirmed">Completed</span></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div class="dash-panel reveal" id="prescriptions" style="margin-top:24px;">
-        <div class="dash-panel-header">
-          <h3>Active Prescriptions</h3>
+      <!-- ═══ VIEW: PRESCRIPTIONS ═══ -->
+      <div class="dash-view" data-view-panel="prescriptions">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Active Prescriptions</h3>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Medication</th><th>Dosage</th><th>Prescribed By</th><th>Refills Left</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Amoxicillin</td><td>500mg, 3x daily</td><td>Dr. Merina Banty</td><td>2</td><td><button type="button" class="btn-read-more dash-stub-btn">Refill</button></td></tr>
+              <tr><td>Loratadine</td><td>10mg, once daily</td><td>Dr. John Alexon</td><td>5</td><td><button type="button" class="btn-read-more dash-stub-btn">Refill</button></td></tr>
+              <tr><td>Ibuprofen</td><td>200mg, as needed</td><td>Dr. Mark Philip</td><td>1</td><td><button type="button" class="btn-read-more dash-stub-btn">Refill</button></td></tr>
+            </tbody>
+          </table>
         </div>
-        <table class="dash-table">
-          <thead>
-            <tr><th>Medication</th><th>Dosage</th><th>Prescribed By</th><th>Refills Left</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Amoxicillin</td><td>500mg, 3x daily</td><td>Dr. Merina Banty</td><td>2</td></tr>
-            <tr><td>Loratadine</td><td>10mg, once daily</td><td>Dr. John Alexon</td><td>5</td></tr>
-            <tr><td>Ibuprofen</td><td>200mg, as needed</td><td>Dr. Mark Philip</td><td>1</td></tr>
-          </tbody>
-        </table>
+      </div>
+
+      <!-- ═══ VIEW: MEDICAL RECORDS ═══ -->
+      <div class="dash-view" data-view-panel="records">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Medical Records</h3>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Record</th><th>Date</th><th>Doctor</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Blood Test Report</td><td>July 10, 2026</td><td>Dr. Merina Banty</td><td><button type="button" class="btn-read-more dash-stub-btn">Download</button></td></tr>
+              <tr><td>Chest X-Ray</td><td>May 22, 2026</td><td>Dr. John Alexon</td><td><button type="button" class="btn-read-more dash-stub-btn">Download</button></td></tr>
+              <tr><td>Dental Checkup Summary</td><td>June 12, 2026</td><td>Dr. Mark Philip</td><td><button type="button" class="btn-read-more dash-stub-btn">Download</button></td></tr>
+              <tr><td>Annual Physical Report</td><td>Feb 3, 2026</td><td>Dr. Merina Banty</td><td><button type="button" class="btn-read-more dash-stub-btn">Download</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ VIEW: BILLING ═══ -->
+      <div class="dash-view" data-view-panel="billing">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Billing History</h3>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Invoice</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>INV-2026-0031</td><td>July 12, 2026</td><td>$0.00</td><td><span class="dash-badge confirmed">Paid</span></td><td><button type="button" class="btn-read-more dash-stub-btn">View</button></td></tr>
+              <tr><td>INV-2026-0022</td><td>May 3, 2026</td><td>$45.00</td><td><span class="dash-badge confirmed">Paid</span></td><td><button type="button" class="btn-read-more dash-stub-btn">View</button></td></tr>
+              <tr><td>INV-2026-0009</td><td>Feb 3, 2026</td><td>$120.00</td><td><span class="dash-badge confirmed">Paid</span></td><td><button type="button" class="btn-read-more dash-stub-btn">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ VIEW: PROFILE ═══ -->
+      <div class="dash-view" data-view-panel="profile">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>My Profile</h3>
+          </div>
+          <form class="dash-profile-form" id="patientProfileForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profileName">Full Name</label>
+                <input type="text" id="profileName" value="Sarah Connors"/>
+              </div>
+              <div class="form-group">
+                <label for="profileEmail">Email Address</label>
+                <input type="email" id="profileEmail" value="sarah.connors@example.com"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profilePhone">Phone</label>
+                <input type="tel" id="profilePhone" placeholder="Enter your phone number"/>
+              </div>
+              <div class="form-group">
+                <label for="profileDob">Date of Birth</label>
+                <input type="date" id="profileDob"/>
+              </div>
+            </div>
+            <button type="submit" class="auth-submit-btn dash-stub-btn">Save Changes</button>
+          </form>
+        </div>
       </div>
 
     </main>

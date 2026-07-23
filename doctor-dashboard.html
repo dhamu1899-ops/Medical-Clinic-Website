@@ -30,18 +30,18 @@
 
       <span class="dash-role-badge"><i class="fas fa-user-doctor"></i> Doctor</span>
 
-      <ul class="dash-nav">
-        <li><a href="doctor-dashboard.html" class="active"><i class="fas fa-grip"></i> Overview</a></li>
-        <li><a href="#schedule"><i class="fas fa-calendar-days"></i> Today's Schedule</a></li>
-        <li><a href="#patients"><i class="fas fa-user-injured"></i> My Patients</a></li>
-        <li><a href="#appointments"><i class="fas fa-calendar-check"></i> Appointments</a></li>
-        <li><a href="#messages"><i class="fas fa-comment-medical"></i> Messages</a></li>
-        <li><a href="#profile"><i class="fas fa-user"></i> Profile</a></li>
+      <ul class="dash-nav" id="dashNav">
+        <li><a href="#overview" class="active" data-view="overview"><i class="fas fa-grip"></i> Overview</a></li>
+        <li><a href="#schedule" data-view="schedule"><i class="fas fa-calendar-days"></i> Today's Schedule</a></li>
+        <li><a href="#patients" data-view="patients"><i class="fas fa-user-injured"></i> My Patients</a></li>
+        <li><a href="#appointments" data-view="appointments"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+        <li><a href="#messages" data-view="messages"><i class="fas fa-comment-medical"></i> Messages</a></li>
+        <li><a href="#profile" data-view="profile"><i class="fas fa-user"></i> Profile</a></li>
       </ul>
 
       <div class="dash-sidebar-bottom">
         <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Website</a>
-        <a href="login.html" class="dash-logout"><i class="fas fa-right-from-bracket"></i> Logout</a>
+        <a href="index.html" class="dash-logout" id="dashLogoutBtn"><i class="fas fa-right-from-bracket"></i> Logout</a>
       </div>
     </aside>
 
@@ -53,110 +53,225 @@
       <div class="dash-topbar reveal">
         <button class="dash-mobile-toggle" id="dashMobileToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
         <div class="dash-welcome">
-          <h1>Welcome back, Dr. Alexon</h1>
+          <h1>Welcome back, <span id="dashWelcomeName">Dr. Alexon</span></h1>
           <p>You have a full day ahead &mdash; here's your schedule at a glance.</p>
         </div>
         <div class="dash-user">
-          <img src="assets/images/avatar-15-76.webp" alt="Dr. Alexon"/>
+          <img src="assets/images/avatar-15-76.webp" alt="Profile"/>
           <div>
-            <div class="dash-user-name">Dr. John D. Alexon</div>
+            <div class="dash-user-name" id="dashUserName">Dr. John D. Alexon</div>
             <div class="dash-user-role">Psychologist</div>
           </div>
         </div>
       </div>
 
-      <div class="dash-stats-grid">
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon blue"><i class="fas fa-calendar-day"></i></div>
-          <div>
-            <div class="dash-stat-num">8</div>
-            <div class="dash-stat-label">Today's Appointments</div>
+      <!-- ═══ VIEW: OVERVIEW ═══ -->
+      <div class="dash-view active" data-view-panel="overview">
+
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon blue"><i class="fas fa-calendar-day"></i></div>
+            <div>
+              <div class="dash-stat-num">8</div>
+              <div class="dash-stat-label">Today's Appointments</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon green"><i class="fas fa-user-injured"></i></div>
+            <div>
+              <div class="dash-stat-num">146</div>
+              <div class="dash-stat-label">Total Patients</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon orange"><i class="fas fa-file-waveform"></i></div>
+            <div>
+              <div class="dash-stat-num">5</div>
+              <div class="dash-stat-label">Pending Reports</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon purple"><i class="fas fa-stethoscope"></i></div>
+            <div>
+              <div class="dash-stat-num">31</div>
+              <div class="dash-stat-label">This Week's Consultations</div>
+            </div>
           </div>
         </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon green"><i class="fas fa-user-injured"></i></div>
-          <div>
-            <div class="dash-stat-num">146</div>
-            <div class="dash-stat-label">Total Patients</div>
+
+        <div class="dash-panels">
+          <div class="dash-panel reveal">
+            <div class="dash-panel-header">
+              <h3>Today's Schedule</h3>
+              <a href="#schedule" class="dash-panel-link" data-view="schedule">View All &#8599;</a>
+            </div>
+            <div class="dash-list">
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-47-48.webp" alt="Sarah Connors"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Sarah Connors &mdash; Follow-up Consultation</div>
+                  <div class="dash-list-sub">Today &middot; 10:30 AM</div>
+                </div>
+                <span class="dash-badge confirmed">Confirmed</span>
+              </div>
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-33-48.webp" alt="Michael Ray"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Michael Ray &mdash; New Patient Consultation</div>
+                  <div class="dash-list-sub">Today &middot; 12:15 PM</div>
+                </div>
+                <span class="dash-badge pending">Pending</span>
+              </div>
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-25-48.webp" alt="Amelia Ross"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Amelia Ross &mdash; Therapy Session</div>
+                  <div class="dash-list-sub">Yesterday &middot; Completed</div>
+                </div>
+                <span class="dash-badge cancelled">Cancelled</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon orange"><i class="fas fa-file-waveform"></i></div>
-          <div>
-            <div class="dash-stat-num">5</div>
-            <div class="dash-stat-label">Pending Reports</div>
-          </div>
-        </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon purple"><i class="fas fa-stethoscope"></i></div>
-          <div>
-            <div class="dash-stat-num">31</div>
-            <div class="dash-stat-label">This Week's Consultations</div>
+
+          <div class="dash-panel reveal">
+            <div class="dash-panel-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="dash-quick-actions">
+              <a href="#schedule" class="dash-quick-btn" data-view="schedule"><i class="fas fa-calendar-plus"></i> Add Availability</a>
+              <a href="#patients" class="dash-quick-btn" data-view="patients"><i class="fas fa-user-injured"></i> View My Patients</a>
+              <a href="#messages" class="dash-quick-btn" data-view="messages"><i class="fas fa-comment-medical"></i> Message a Patient</a>
+              <a href="#profile" class="dash-quick-btn" data-view="profile"><i class="fas fa-file-medical"></i> Update Profile</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="dash-panels">
-        <div class="dash-panel reveal" id="schedule">
+      <!-- ═══ VIEW: SCHEDULE ═══ -->
+      <div class="dash-view" data-view-panel="schedule">
+        <div class="dash-panel reveal">
           <div class="dash-panel-header">
             <h3>Today's Schedule</h3>
-            <a href="#appointments" class="dash-panel-link">View All &#8599;</a>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Patient</th><th>Reason</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sarah Connors</td><td>Follow-up Consultation</td><td>10:30 AM</td><td><span class="dash-badge confirmed">Confirmed</span></td></tr>
+              <tr><td>Michael Ray</td><td>New Patient Consultation</td><td>12:15 PM</td><td><span class="dash-badge pending">Pending</span></td></tr>
+              <tr><td>Amelia Ross</td><td>Therapy Session</td><td>2:30 PM</td><td><span class="dash-badge confirmed">Confirmed</span></td></tr>
+              <tr><td>Daniel Foster</td><td>Routine Checkup</td><td>4:00 PM</td><td><span class="dash-badge confirmed">Confirmed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ VIEW: PATIENTS ═══ -->
+      <div class="dash-view" data-view-panel="patients">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>My Patients</h3>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Patient</th><th>Last Visit</th><th>Condition</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sarah Connors</td><td>July 15, 2026</td><td>Routine Follow-up</td><td><span class="dash-badge confirmed">Active</span></td></tr>
+              <tr><td>Michael Ray</td><td>July 10, 2026</td><td>Initial Consultation</td><td><span class="dash-badge pending">New</span></td></tr>
+              <tr><td>Amelia Ross</td><td>June 28, 2026</td><td>Ongoing Therapy</td><td><span class="dash-badge cancelled">Missed</span></td></tr>
+              <tr><td>Daniel Foster</td><td>June 20, 2026</td><td>Routine Checkup</td><td><span class="dash-badge confirmed">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ VIEW: APPOINTMENTS ═══ -->
+      <div class="dash-view" data-view-panel="appointments">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>All Appointments</h3>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Patient</th><th>Date</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sarah Connors</td><td>July 23, 2026</td><td>10:30 AM</td><td><span class="dash-badge confirmed">Confirmed</span></td></tr>
+              <tr><td>Michael Ray</td><td>July 23, 2026</td><td>12:15 PM</td><td><span class="dash-badge pending">Pending</span></td></tr>
+              <tr><td>Amelia Ross</td><td>July 22, 2026</td><td>2:30 PM</td><td><span class="dash-badge cancelled">Cancelled</span></td></tr>
+              <tr><td>Daniel Foster</td><td>July 25, 2026</td><td>4:00 PM</td><td><span class="dash-badge confirmed">Confirmed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ VIEW: MESSAGES ═══ -->
+      <div class="dash-view" data-view-panel="messages">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Messages</h3>
           </div>
           <div class="dash-list">
             <div class="dash-list-item">
               <img class="dash-list-avatar" src="assets/images/avatar-47-48.webp" alt="Sarah Connors"/>
               <div class="dash-list-info">
-                <div class="dash-list-title">Sarah Connors &mdash; Follow-up Consultation</div>
-                <div class="dash-list-sub">Today &middot; 10:30 AM</div>
+                <div class="dash-list-title">Sarah Connors</div>
+                <div class="dash-list-sub">Thanks for the follow-up notes, doctor!</div>
               </div>
-              <span class="dash-badge confirmed">Confirmed</span>
+              <button type="button" class="btn-read-more dash-stub-btn">Reply</button>
             </div>
             <div class="dash-list-item">
               <img class="dash-list-avatar" src="assets/images/avatar-33-48.webp" alt="Michael Ray"/>
               <div class="dash-list-info">
-                <div class="dash-list-title">Michael Ray &mdash; New Patient Consultation</div>
-                <div class="dash-list-sub">Today &middot; 12:15 PM</div>
+                <div class="dash-list-title">Michael Ray</div>
+                <div class="dash-list-sub">Can we reschedule tomorrow's session?</div>
               </div>
-              <span class="dash-badge pending">Pending</span>
+              <button type="button" class="btn-read-more dash-stub-btn">Reply</button>
             </div>
             <div class="dash-list-item">
               <img class="dash-list-avatar" src="assets/images/avatar-25-48.webp" alt="Amelia Ross"/>
               <div class="dash-list-info">
-                <div class="dash-list-title">Amelia Ross &mdash; Therapy Session</div>
-                <div class="dash-list-sub">Yesterday &middot; Completed</div>
+                <div class="dash-list-title">Amelia Ross</div>
+                <div class="dash-list-sub">Feeling much better this week, thank you.</div>
               </div>
-              <span class="dash-badge cancelled">Cancelled</span>
+              <button type="button" class="btn-read-more dash-stub-btn">Reply</button>
             </div>
-          </div>
-        </div>
-
-        <div class="dash-panel reveal">
-          <div class="dash-panel-header">
-            <h3>Quick Actions</h3>
-          </div>
-          <div class="dash-quick-actions">
-            <a href="#schedule" class="dash-quick-btn"><i class="fas fa-calendar-plus"></i> Add Availability</a>
-            <a href="#patients" class="dash-quick-btn"><i class="fas fa-user-injured"></i> View My Patients</a>
-            <a href="#messages" class="dash-quick-btn"><i class="fas fa-comment-medical"></i> Message a Patient</a>
-            <a href="#profile" class="dash-quick-btn"><i class="fas fa-file-medical"></i> Update Profile</a>
           </div>
         </div>
       </div>
 
-      <div class="dash-panel reveal" id="patients" style="margin-top:24px;">
-        <div class="dash-panel-header">
-          <h3>Recent Patients</h3>
+      <!-- ═══ VIEW: PROFILE ═══ -->
+      <div class="dash-view" data-view-panel="profile">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>My Profile</h3>
+          </div>
+          <form class="dash-profile-form" id="doctorProfileForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profileName">Full Name</label>
+                <input type="text" id="profileName" value="Dr. John D. Alexon"/>
+              </div>
+              <div class="form-group">
+                <label for="profileEmail">Email Address</label>
+                <input type="email" id="profileEmail" value="john.alexon@stackly.com"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profileSpecialty">Specialty</label>
+                <input type="text" id="profileSpecialty" value="Psychologist"/>
+              </div>
+              <div class="form-group">
+                <label for="profilePhone">Phone</label>
+                <input type="tel" id="profilePhone" placeholder="Enter your phone number"/>
+              </div>
+            </div>
+            <button type="submit" class="auth-submit-btn dash-stub-btn">Save Changes</button>
+          </form>
         </div>
-        <table class="dash-table">
-          <thead>
-            <tr><th>Patient</th><th>Last Visit</th><th>Condition</th><th>Status</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Sarah Connors</td><td>July 15, 2026</td><td>Routine Follow-up</td><td><span class="dash-badge confirmed">Active</span></td></tr>
-            <tr><td>Michael Ray</td><td>July 10, 2026</td><td>Initial Consultation</td><td><span class="dash-badge pending">New</span></td></tr>
-            <tr><td>Amelia Ross</td><td>June 28, 2026</td><td>Ongoing Therapy</td><td><span class="dash-badge cancelled">Missed</span></td></tr>
-          </tbody>
-        </table>
       </div>
 
     </main>

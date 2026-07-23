@@ -30,18 +30,18 @@
 
       <span class="dash-role-badge"><i class="fas fa-user-shield"></i> Admin</span>
 
-      <ul class="dash-nav">
-        <li><a href="admin-dashboard.html" class="active"><i class="fas fa-grip"></i> Overview</a></li>
-        <li><a href="#doctors"><i class="fas fa-user-doctor"></i> Doctors</a></li>
-        <li><a href="#patients"><i class="fas fa-user-injured"></i> Patients</a></li>
-        <li><a href="#appointments"><i class="fas fa-calendar-check"></i> Appointments</a></li>
-        <li><a href="#reports"><i class="fas fa-chart-line"></i> Reports</a></li>
-        <li><a href="#settings"><i class="fas fa-gear"></i> Settings</a></li>
+      <ul class="dash-nav" id="dashNav">
+        <li><a href="#overview" class="active" data-view="overview"><i class="fas fa-grip"></i> Overview</a></li>
+        <li><a href="#doctors" data-view="doctors"><i class="fas fa-user-doctor"></i> Doctors</a></li>
+        <li><a href="#patients" data-view="patients"><i class="fas fa-user-injured"></i> Patients</a></li>
+        <li><a href="#appointments" data-view="appointments"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+        <li><a href="#reports" data-view="reports"><i class="fas fa-chart-line"></i> Reports</a></li>
+        <li><a href="#settings" data-view="settings"><i class="fas fa-gear"></i> Settings</a></li>
       </ul>
 
       <div class="dash-sidebar-bottom">
         <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Website</a>
-        <a href="login.html" class="dash-logout"><i class="fas fa-right-from-bracket"></i> Logout</a>
+        <a href="index.html" class="dash-logout" id="dashLogoutBtn"><i class="fas fa-right-from-bracket"></i> Logout</a>
       </div>
     </aside>
 
@@ -53,110 +53,202 @@
       <div class="dash-topbar reveal">
         <button class="dash-mobile-toggle" id="dashMobileToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
         <div class="dash-welcome">
-          <h1>Welcome back, Admin</h1>
+          <h1>Welcome back, <span id="dashWelcomeName">Admin</span></h1>
           <p>Here's how Stackly is performing across the platform today.</p>
         </div>
         <div class="dash-user">
-          <img src="assets/images/avatar-68-76.webp" alt="Admin"/>
+          <img src="assets/images/avatar-68-76.webp" alt="Profile"/>
           <div>
-            <div class="dash-user-name">Olivia Grant</div>
+            <div class="dash-user-name" id="dashUserName">Olivia Grant</div>
             <div class="dash-user-role">Administrator</div>
           </div>
         </div>
       </div>
 
-      <div class="dash-stats-grid">
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon blue"><i class="fas fa-user-injured"></i></div>
-          <div>
-            <div class="dash-stat-num">2,480</div>
-            <div class="dash-stat-label">Total Patients</div>
+      <!-- ═══ VIEW: OVERVIEW ═══ -->
+      <div class="dash-view active" data-view-panel="overview">
+
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon blue"><i class="fas fa-user-injured"></i></div>
+            <div>
+              <div class="dash-stat-num">2,480</div>
+              <div class="dash-stat-label">Total Patients</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon green"><i class="fas fa-user-doctor"></i></div>
+            <div>
+              <div class="dash-stat-num">86</div>
+              <div class="dash-stat-label">Total Doctors</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon orange"><i class="fas fa-calendar-check"></i></div>
+            <div>
+              <div class="dash-stat-num">134</div>
+              <div class="dash-stat-label">Today's Appointments</div>
+            </div>
+          </div>
+          <div class="dash-stat-card reveal">
+            <div class="dash-stat-icon purple"><i class="fas fa-sack-dollar"></i></div>
+            <div>
+              <div class="dash-stat-num">$48,210</div>
+              <div class="dash-stat-label">Monthly Revenue</div>
+            </div>
           </div>
         </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon green"><i class="fas fa-user-doctor"></i></div>
-          <div>
-            <div class="dash-stat-num">86</div>
-            <div class="dash-stat-label">Total Doctors</div>
+
+        <div class="dash-panels">
+          <div class="dash-panel reveal">
+            <div class="dash-panel-header">
+              <h3>Recent Activity</h3>
+              <a href="#reports" class="dash-panel-link" data-view="reports">View All &#8599;</a>
+            </div>
+            <div class="dash-list">
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-12-48.webp" alt="Dr. Priya Nandan"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Dr. Priya Nandan &mdash; New Doctor Application</div>
+                  <div class="dash-list-sub">Today &middot; 9:02 AM</div>
+                </div>
+                <span class="dash-badge pending">Pending Approval</span>
+              </div>
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-41-48.webp" alt="New Patient"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Ethan Cole &mdash; New Patient Registration</div>
+                  <div class="dash-list-sub">Today &middot; 8:47 AM</div>
+                </div>
+                <span class="dash-badge confirmed">Approved</span>
+              </div>
+              <div class="dash-list-item">
+                <img class="dash-list-avatar" src="assets/images/avatar-51-48.webp" alt="Dr. Mark Philip"/>
+                <div class="dash-list-info">
+                  <div class="dash-list-title">Dr. Mark X. Philip &mdash; Flagged Booking Dispute</div>
+                  <div class="dash-list-sub">Yesterday &middot; Resolved</div>
+                </div>
+                <span class="dash-badge cancelled">Closed</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon orange"><i class="fas fa-calendar-check"></i></div>
-          <div>
-            <div class="dash-stat-num">134</div>
-            <div class="dash-stat-label">Today's Appointments</div>
-          </div>
-        </div>
-        <div class="dash-stat-card reveal">
-          <div class="dash-stat-icon purple"><i class="fas fa-sack-dollar"></i></div>
-          <div>
-            <div class="dash-stat-num">$48,210</div>
-            <div class="dash-stat-label">Monthly Revenue</div>
+
+          <div class="dash-panel reveal">
+            <div class="dash-panel-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="dash-quick-actions">
+              <a href="#doctors" class="dash-quick-btn" data-view="doctors"><i class="fas fa-user-doctor"></i> Approve Doctors</a>
+              <a href="#patients" class="dash-quick-btn" data-view="patients"><i class="fas fa-user-injured"></i> Manage Patients</a>
+              <a href="#reports" class="dash-quick-btn" data-view="reports"><i class="fas fa-chart-line"></i> View Reports</a>
+              <a href="#settings" class="dash-quick-btn" data-view="settings"><i class="fas fa-gear"></i> Platform Settings</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="dash-panels">
-        <div class="dash-panel reveal" id="reports">
-          <div class="dash-panel-header">
-            <h3>Recent Activity</h3>
-            <a href="#reports" class="dash-panel-link">View All &#8599;</a>
-          </div>
-          <div class="dash-list">
-            <div class="dash-list-item">
-              <img class="dash-list-avatar" src="assets/images/avatar-12-48.webp" alt="Dr. Priya Nandan"/>
-              <div class="dash-list-info">
-                <div class="dash-list-title">Dr. Priya Nandan &mdash; New Doctor Application</div>
-                <div class="dash-list-sub">Today &middot; 9:02 AM</div>
-              </div>
-              <span class="dash-badge pending">Pending Approval</span>
-            </div>
-            <div class="dash-list-item">
-              <img class="dash-list-avatar" src="assets/images/avatar-41-48.webp" alt="New Patient"/>
-              <div class="dash-list-info">
-                <div class="dash-list-title">Ethan Cole &mdash; New Patient Registration</div>
-                <div class="dash-list-sub">Today &middot; 8:47 AM</div>
-              </div>
-              <span class="dash-badge confirmed">Approved</span>
-            </div>
-            <div class="dash-list-item">
-              <img class="dash-list-avatar" src="assets/images/avatar-51-48.webp" alt="Dr. Mark Philip"/>
-              <div class="dash-list-info">
-                <div class="dash-list-title">Dr. Mark X. Philip &mdash; Flagged Booking Dispute</div>
-                <div class="dash-list-sub">Yesterday &middot; Resolved</div>
-              </div>
-              <span class="dash-badge cancelled">Closed</span>
-            </div>
-          </div>
-        </div>
-
+      <!-- ═══ VIEW: DOCTORS ═══ -->
+      <div class="dash-view" data-view-panel="doctors">
         <div class="dash-panel reveal">
           <div class="dash-panel-header">
-            <h3>Quick Actions</h3>
+            <h3>Doctors Overview</h3>
           </div>
-          <div class="dash-quick-actions">
-            <a href="#doctors" class="dash-quick-btn"><i class="fas fa-user-doctor"></i> Approve Doctors</a>
-            <a href="#patients" class="dash-quick-btn"><i class="fas fa-user-injured"></i> Manage Patients</a>
-            <a href="#reports" class="dash-quick-btn"><i class="fas fa-chart-line"></i> View Reports</a>
-            <a href="#settings" class="dash-quick-btn"><i class="fas fa-gear"></i> Platform Settings</a>
-          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Doctor</th><th>Specialty</th><th>Patients</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dr. Merina B. Banty</td><td>Gynocologist</td><td>212</td><td><span class="dash-badge confirmed">Active</span></td><td><button type="button" class="btn-read-more dash-stub-btn">Manage</button></td></tr>
+              <tr><td>Dr. John D. Alexon</td><td>Psychologist</td><td>146</td><td><span class="dash-badge confirmed">Active</span></td><td><button type="button" class="btn-read-more dash-stub-btn">Manage</button></td></tr>
+              <tr><td>Dr. Priya Nandan</td><td>Cardiologist</td><td>0</td><td><span class="dash-badge pending">Pending Approval</span></td><td><button type="button" class="btn-read-more dash-stub-btn">Approve</button></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div class="dash-panel reveal" id="doctors" style="margin-top:24px;">
-        <div class="dash-panel-header">
-          <h3>Doctors Overview</h3>
+      <!-- ═══ VIEW: PATIENTS ═══ -->
+      <div class="dash-view" data-view-panel="patients">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Patients</h3>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Patient</th><th>Registered</th><th>Assigned Doctor</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sarah Connors</td><td>Jan 8, 2026</td><td>Dr. Merina Banty</td><td><span class="dash-badge confirmed">Active</span></td></tr>
+              <tr><td>Michael Ray</td><td>July 10, 2026</td><td>Dr. John Alexon</td><td><span class="dash-badge pending">New</span></td></tr>
+              <tr><td>Ethan Cole</td><td>Today</td><td>Unassigned</td><td><span class="dash-badge pending">New</span></td></tr>
+            </tbody>
+          </table>
         </div>
-        <table class="dash-table">
-          <thead>
-            <tr><th>Doctor</th><th>Specialty</th><th>Patients</th><th>Status</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Dr. Merina B. Banty</td><td>Gynocologist</td><td>212</td><td><span class="dash-badge confirmed">Active</span></td></tr>
-            <tr><td>Dr. John D. Alexon</td><td>Psychologist</td><td>146</td><td><span class="dash-badge confirmed">Active</span></td></tr>
-            <tr><td>Dr. Priya Nandan</td><td>Cardiologist</td><td>0</td><td><span class="dash-badge pending">Pending Approval</span></td></tr>
-          </tbody>
-        </table>
+      </div>
+
+      <!-- ═══ VIEW: APPOINTMENTS ═══ -->
+      <div class="dash-view" data-view-panel="appointments">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Platform Appointments</h3>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sarah Connors</td><td>Dr. Merina Banty</td><td>July 29, 2026</td><td><span class="dash-badge confirmed">Confirmed</span></td></tr>
+              <tr><td>Michael Ray</td><td>Dr. John Alexon</td><td>Aug 1, 2026</td><td><span class="dash-badge pending">Pending</span></td></tr>
+              <tr><td>Amelia Ross</td><td>Dr. John Alexon</td><td>July 22, 2026</td><td><span class="dash-badge cancelled">Cancelled</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ VIEW: REPORTS ═══ -->
+      <div class="dash-view" data-view-panel="reports">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Reports</h3>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Report</th><th>Period</th><th>Generated</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Monthly Revenue Summary</td><td>July 2026</td><td>July 20, 2026</td><td><button type="button" class="btn-read-more dash-stub-btn">Download</button></td></tr>
+              <tr><td>Doctor Utilization Report</td><td>Q2 2026</td><td>July 1, 2026</td><td><button type="button" class="btn-read-more dash-stub-btn">Download</button></td></tr>
+              <tr><td>Patient Satisfaction Survey</td><td>June 2026</td><td>June 30, 2026</td><td><button type="button" class="btn-read-more dash-stub-btn">Download</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ VIEW: SETTINGS ═══ -->
+      <div class="dash-view" data-view-panel="settings">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-header">
+            <h3>Platform Settings</h3>
+          </div>
+          <form class="dash-profile-form" id="adminSettingsForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="settingsSiteName">Platform Name</label>
+                <input type="text" id="settingsSiteName" value="Stackly"/>
+              </div>
+              <div class="form-group">
+                <label for="settingsSupportEmail">Support Email</label>
+                <input type="email" id="settingsSupportEmail" value="contact@stackly.com"/>
+              </div>
+            </div>
+            <label class="auth-checkbox" style="margin-bottom:14px;">
+              <input type="checkbox" checked/> Allow new doctor sign-ups
+            </label>
+            <label class="auth-checkbox" style="margin-bottom:14px;">
+              <input type="checkbox" checked/> Email notifications for new bookings
+            </label>
+            <button type="submit" class="auth-submit-btn dash-stub-btn">Save Settings</button>
+          </form>
+        </div>
       </div>
 
     </main>

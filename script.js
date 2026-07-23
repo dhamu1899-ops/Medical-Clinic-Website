@@ -288,14 +288,127 @@ document.addEventListener('DOMContentLoaded', function () {
     renderSlide();
   }
 
-  /* ---------- Doctors carousel dots (pagination indicator) ---------- */
-  var carouselDots = document.querySelectorAll('#carouselDots .dot');
-  carouselDots.forEach(function (dot) {
-    dot.addEventListener('click', function () {
-      carouselDots.forEach(function (d) { d.classList.remove('active'); });
-      dot.classList.add('active');
+  /* ---------- Doctors carousel: mouse-move parallax on images ---------- */
+  (function () {
+    var carousel = document.querySelector('.doctors-carousel');
+    if (!carousel) return;
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    var imgs = carousel.querySelectorAll('.doc-img-wrap img');
+
+    carousel.addEventListener('mousemove', function (e) {
+      var rect = carousel.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / rect.width - 0.5;
+      var py = (e.clientY - rect.top) / rect.height - 0.5;
+      imgs.forEach(function (img, i) {
+        var depth = 10 + (i % 3) * 5;
+        img.style.transform = 'translate(' + (px * depth).toFixed(1) + 'px, ' + (py * depth).toFixed(1) + 'px) scale(1.05)';
+      });
     });
-  });
+
+    carousel.addEventListener('mouseleave', function () {
+      imgs.forEach(function (img) { img.style.transform = ''; });
+    });
+  })();
+
+  /* ---------- Doctors carousel: real sliding between 5 doctors ---------- */
+  (function () {
+    var track = document.getElementById('doctorsCarousel');
+    if (!track) return;
+
+    var doctors = [
+      { name: 'Dr. Alice Luv', specialty: 'NURSING', img: 'assets/images/photo-1651008376811-w400.webp' },
+      { name: 'John D. Alexon', specialty: 'PSYCOLOGIST', img: 'assets/images/photo-1537368910025-280x320.webp' },
+      { name: 'Merina B. Banty', specialty: 'GYNOCOLOGIST', img: 'assets/images/photo-1559839734-300x320.webp' },
+      { name: 'Mark X. Philip', specialty: 'DENTIST', img: 'assets/images/photo-1612349317150-280x320.webp' },
+      { name: 'Danielle Fairy', specialty: 'CARDIOLOGIST', img: 'assets/images/photo-1582750433449-w400.webp' }
+    ];
+
+    var current = 2;
+    var animating = false;
+
+    var els = {
+      leftImg: document.getElementById('docLeftImg'),
+      leftSpecialty: document.getElementById('docLeftSpecialty'),
+      leftName: document.getElementById('docLeftName'),
+      centerImg: document.getElementById('docCenterImg'),
+      centerSpecialty: document.getElementById('docCenterSpecialty'),
+      centerName: document.getElementById('docCenterName'),
+      rightImg: document.getElementById('docRightImg'),
+      rightSpecialty: document.getElementById('docRightSpecialty'),
+      rightName: document.getElementById('docRightName')
+    };
+
+    var dots = document.querySelectorAll('#carouselDots .dot');
+
+    function renderCards(idx) {
+      var leftIdx = (idx - 1 + doctors.length) % doctors.length;
+      var rightIdx = (idx + 1) % doctors.length;
+      var left = doctors[leftIdx], center = doctors[idx], right = doctors[rightIdx];
+
+      els.leftImg.src = left.img; els.leftImg.alt = left.name;
+      els.leftSpecialty.textContent = left.specialty;
+      els.leftName.textContent = left.name;
+
+      els.centerImg.src = center.img; els.centerImg.alt = center.name;
+      els.centerSpecialty.textContent = center.specialty;
+      els.centerName.textContent = center.name;
+
+      els.rightImg.src = right.img; els.rightImg.alt = right.name;
+      els.rightSpecialty.textContent = right.specialty;
+      els.rightName.textContent = right.name;
+
+      dots.forEach(function (d) {
+        d.classList.toggle('active', parseInt(d.getAttribute('data-index'), 10) === idx);
+      });
+    }
+
+    function goTo(newIndex, direction) {
+      if (animating || newIndex === current) return;
+      animating = true;
+
+      var outX = direction === 'next' ? '-36px' : '36px';
+      track.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
+      track.style.transform = 'translateX(' + outX + ')';
+      track.style.opacity = '0';
+
+      setTimeout(function () {
+        current = newIndex;
+        renderCards(current);
+
+        var inX = direction === 'next' ? '36px' : '-36px';
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(' + inX + ')';
+        void track.offsetWidth;
+        track.style.transition = 'transform 0.32s ease, opacity 0.32s ease';
+        track.style.transform = 'translateX(0)';
+        track.style.opacity = '1';
+
+        setTimeout(function () { animating = false; }, 340);
+      }, 250);
+    }
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var idx = parseInt(dot.getAttribute('data-index'), 10);
+        var direction = idx > current || (current === doctors.length - 1 && idx === 0) ? 'next' : 'prev';
+        goTo(idx, direction);
+      });
+    });
+
+    var leftArrow = document.getElementById('docLeftArrow');
+    var rightArrow = document.getElementById('docRightArrow');
+    if (leftArrow) {
+      leftArrow.addEventListener('click', function () {
+        goTo((current - 1 + doctors.length) % doctors.length, 'prev');
+      });
+    }
+    if (rightArrow) {
+      rightArrow.addEventListener('click', function () {
+        goTo((current + 1) % doctors.length, 'next');
+      });
+    }
+  })();
 
   /* ---------- Testimonial slider (generalized, reusable per page) ---------- */
   function initTestimonialCycler(opts) {
@@ -430,9 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      appointFormMsg.textContent = 'Thanks! Your appointment request has been sent — we will contact you shortly.';
-      appointFormMsg.className = 'form-msg success';
-      appointForm.reset();
+      window.location.href = '404.html';
     });
   }
 
@@ -452,9 +563,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      subscribeMsg.textContent = 'Subscribed! Thanks for joining our newsletter.';
-      subscribeMsg.style.color = '#90caf9';
-      subscribeForm.reset();
+      window.location.href = '404.html';
     });
   }
 
@@ -516,11 +625,23 @@ document.addEventListener('DOMContentLoaded', function () {
     roleFieldsSelector: '.role-field'
   });
 
-  /* ---------- Login form (per-field validation + role dashboard redirect) ---------- */
+  /* ---------- Derive a display name from an email address ---------- */
+  function deriveNameFromEmail(email) {
+    var local = (email.split('@')[0] || '').replace(/\d+$/, '').replace(/[._-]+/g, ' ').trim();
+    if (!local) return 'User';
+    return local.split(' ').filter(Boolean).map(function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    }).join(' ');
+  }
+
+  /* ---------- Login form (per-field validation + simulated auth + role dashboard redirect) ---------- */
   var loginForm = document.getElementById('loginForm');
   var loginFormMsg = document.getElementById('loginFormMsg');
 
   if (loginForm) {
+    var loginSubmitBtn = loginForm.querySelector('.auth-submit-btn');
+    var loginSubmitOriginalHtml = loginSubmitBtn ? loginSubmitBtn.innerHTML : '';
+
     loginForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -542,20 +663,42 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      var roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
-      loginFormMsg.textContent = 'Logged in as ' + roleLabel + '! Redirecting to your dashboard…';
-      loginFormMsg.className = 'form-msg success';
+      loginFormMsg.textContent = '';
+      loginFormMsg.className = 'form-msg';
+      if (loginSubmitBtn) {
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.innerHTML = 'Authenticating&hellip;';
+      }
 
-      var destination = ROLE_DASHBOARDS[role] || 'index.html';
-      setTimeout(function () { window.location.href = destination; }, 900);
+      setTimeout(function () {
+        var userName = deriveNameFromEmail(email.value.trim());
+        try {
+          sessionStorage.setItem('stacklyUser', JSON.stringify({
+            name: userName,
+            email: email.value.trim(),
+            role: role
+          }));
+        } catch (err) {}
+
+        var roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
+        loginFormMsg.textContent = 'Login successful! Redirecting to your ' + roleLabel + ' dashboard…';
+        loginFormMsg.className = 'form-msg success';
+        if (loginSubmitBtn) loginSubmitBtn.innerHTML = loginSubmitOriginalHtml;
+
+        var destination = ROLE_DASHBOARDS[role] || 'index.html';
+        setTimeout(function () { window.location.href = destination; }, 800);
+      }, 2000);
     });
   }
 
-  /* ---------- Signup form (per-field validation + role dashboard redirect) ---------- */
+  /* ---------- Signup form (per-field validation + simulated account creation + redirect to login) ---------- */
   var signupForm = document.getElementById('signupForm');
   var signupFormMsg = document.getElementById('signupFormMsg');
 
   if (signupForm) {
+    var signupSubmitBtn = signupForm.querySelector('.auth-submit-btn');
+    var signupSubmitOriginalHtml = signupSubmitBtn ? signupSubmitBtn.innerHTML : '';
+
     signupForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -587,12 +730,21 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      var roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
-      signupFormMsg.textContent = roleLabel + ' account created for ' + name.value.trim() + '! Redirecting to your dashboard…';
-      signupFormMsg.className = 'form-msg success';
+      signupFormMsg.textContent = '';
+      signupFormMsg.className = 'form-msg';
+      if (signupSubmitBtn) {
+        signupSubmitBtn.disabled = true;
+        signupSubmitBtn.innerHTML = 'Creating account&hellip;';
+      }
 
-      var destination = ROLE_DASHBOARDS[role] || 'index.html';
-      setTimeout(function () { window.location.href = destination; }, 1100);
+      setTimeout(function () {
+        var roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
+        signupFormMsg.textContent = roleLabel + ' account created for ' + name.value.trim() + '! Redirecting to login…';
+        signupFormMsg.className = 'form-msg success';
+        if (signupSubmitBtn) signupSubmitBtn.innerHTML = signupSubmitOriginalHtml;
+
+        setTimeout(function () { window.location.href = 'login.html'; }, 900);
+      }, 2000);
     });
   }
 
@@ -621,5 +773,71 @@ document.addEventListener('DOMContentLoaded', function () {
       dashSidebar.classList.remove('open');
     });
   }
+
+  /* ---------- Dashboard: logout clears the session ---------- */
+  var dashLogoutBtn = document.getElementById('dashLogoutBtn');
+  if (dashLogoutBtn) {
+    dashLogoutBtn.addEventListener('click', function () {
+      try { sessionStorage.removeItem('stacklyUser'); } catch (err) {}
+    });
+  }
+
+  /* ---------- Dashboard: sidebar view switching ---------- */
+  (function () {
+    var views = document.querySelectorAll('.dash-view');
+    if (!views.length) return;
+
+    var navLinks = document.querySelectorAll('#dashNav a[data-view]');
+    var allViewLinks = document.querySelectorAll('[data-view]');
+
+    function showView(name) {
+      views.forEach(function (v) {
+        v.classList.toggle('active', v.getAttribute('data-view-panel') === name);
+      });
+      navLinks.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('data-view') === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (dashSidebar) dashSidebar.classList.remove('open');
+    }
+
+    allViewLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        showView(a.getAttribute('data-view'));
+      });
+    });
+  })();
+
+  /* ---------- Dashboard: placeholder buttons with no real destination go to 404 ---------- */
+  document.querySelectorAll('.dash-stub-btn').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.location.href = '404.html';
+    });
+  });
+
+  /* ---------- Dashboard: reflect the logged-in user's name & email ---------- */
+  (function () {
+    var welcomeEl = document.getElementById('dashWelcomeName');
+    var nameEl = document.getElementById('dashUserName');
+    if (!welcomeEl && !nameEl) return;
+
+    var raw;
+    try { raw = sessionStorage.getItem('stacklyUser'); } catch (err) { raw = null; }
+    if (!raw) return;
+
+    var user;
+    try { user = JSON.parse(raw); } catch (err) { return; }
+    if (!user || !user.name) return;
+
+    if (welcomeEl) welcomeEl.textContent = user.name;
+    if (nameEl) nameEl.textContent = user.name;
+
+    var profileName = document.getElementById('profileName');
+    var profileEmail = document.getElementById('profileEmail');
+    if (profileName) profileName.value = user.name;
+    if (profileEmail && user.email) profileEmail.value = user.email;
+  })();
 
 });
