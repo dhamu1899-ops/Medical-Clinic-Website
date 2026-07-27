@@ -148,6 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var PHONE_PATTERN = /^[0-9]{10}$/;
 
   var ROLE_DASHBOARDS = {
     patient: 'patient-dashboard.html',
@@ -520,22 +521,33 @@ document.addEventListener('DOMContentLoaded', function () {
   var appointFormMsg = document.getElementById('appointFormMsg');
 
   if (appointForm) {
+    var apPhoneInput = document.getElementById('apPhone');
+    if (apPhoneInput) {
+      apPhoneInput.addEventListener('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+      });
+    }
+
     appointForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
       var name = document.getElementById('apName');
       var email = document.getElementById('apEmail');
       var subject = document.getElementById('apSubject');
+      var phone = document.getElementById('apPhone');
 
       setFieldError('apName', 'apNameError', '');
       setFieldError('apEmail', 'apEmailError', '');
       setFieldError('apSubject', 'apSubjectError', '');
+      setFieldError('apPhone', 'apPhoneError', '');
 
       var valid = true;
       if (!name.value.trim()) { setFieldError('apName', 'apNameError', 'Please enter your name.'); valid = false; }
       if (!email.value.trim()) { setFieldError('apEmail', 'apEmailError', 'Email is required.'); valid = false; }
       else if (!EMAIL_PATTERN.test(email.value.trim())) { setFieldError('apEmail', 'apEmailError', 'Enter a valid email address.'); valid = false; }
       if (!subject.value.trim()) { setFieldError('apSubject', 'apSubjectError', 'Please enter a subject.'); valid = false; }
+      if (!phone.value.trim()) { setFieldError('apPhone', 'apPhoneError', 'Phone number is required.'); valid = false; }
+      else if (!PHONE_PATTERN.test(phone.value.trim())) { setFieldError('apPhone', 'apPhoneError', 'Enter a valid 10-digit phone number.'); valid = false; }
 
       if (!valid) {
         appointFormMsg.textContent = 'Please fix the highlighted fields.';
@@ -546,6 +558,37 @@ document.addEventListener('DOMContentLoaded', function () {
       window.location.href = '404.html';
     });
   }
+
+  /* ---------- Doctor profile: mandatory numeric phone validation ---------- */
+  (function () {
+    var doctorProfileForm = document.getElementById('doctorProfileForm');
+    if (!doctorProfileForm) return;
+
+    var profilePhoneInput = document.getElementById('profilePhone');
+    if (profilePhoneInput) {
+      profilePhoneInput.addEventListener('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+      });
+    }
+
+    var saveBtn = document.getElementById('doctorProfileSaveBtn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function (e) {
+        setFieldError('profilePhone', 'profilePhoneError', '');
+        var phone = profilePhoneInput ? profilePhoneInput.value.trim() : '';
+
+        if (!phone) {
+          setFieldError('profilePhone', 'profilePhoneError', 'Phone number is required.');
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        } else if (!PHONE_PATTERN.test(phone)) {
+          setFieldError('profilePhone', 'profilePhoneError', 'Enter a valid 10-digit phone number.');
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      });
+    }
+  })();
 
   /* ---------- Footer newsletter subscribe ---------- */
   var subscribeForm = document.getElementById('subscribeForm');

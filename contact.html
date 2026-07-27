@@ -92,7 +92,8 @@
               <span class="field-error" id="apSubjectError"></span>
             </div>
             <div class="ap-field">
-              <input type="tel" id="apPhone" placeholder="Enter your phone number"/>
+              <input type="tel" id="apPhone" placeholder="Enter your phone number*" required maxlength="10" inputmode="numeric" pattern="[0-9]{10}"/>
+              <span class="field-error" id="apPhoneError"></span>
             </div>
           </div>
           <textarea id="apMessage" placeholder="Enter your message"></textarea>

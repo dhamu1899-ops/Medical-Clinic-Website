@@ -266,10 +266,11 @@
               </div>
               <div class="form-group">
                 <label for="profilePhone">Phone</label>
-                <input type="tel" id="profilePhone" placeholder="Enter your phone number"/>
+                <input type="tel" id="profilePhone" placeholder="Enter your phone number*" required maxlength="10" inputmode="numeric" pattern="[0-9]{10}"/>
+                <span class="field-error" id="profilePhoneError"></span>
               </div>
             </div>
-            <button type="submit" class="auth-submit-btn dash-stub-btn">Save Changes</button>
+            <button type="submit" id="doctorProfileSaveBtn" class="auth-submit-btn dash-stub-btn">Save Changes</button>
           </form>
         </div>
       </div>
